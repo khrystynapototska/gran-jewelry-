@@ -196,7 +196,7 @@
       const type = link.hash.replace('#coll-', '');
       const cards = products.filter((product) => product.type === type).map((product) => card(product, null, 'h4'));
       document.getElementById(`list-${type}`).replaceChildren(...cards);
-      link.textContent = `${link.textContent} (${cards.length})`;
+      link.querySelector('.coll-count').textContent = String(cards.length);
       items.push(...cards);
     }
     status.textContent = `Прикрас у колекції: ${products.length}.`;

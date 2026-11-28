@@ -9,13 +9,13 @@
       <noscript><p class="border border-accent p-4">Каталог працює лише з увімкненим JavaScript.</p></noscript>
 
       <!-- [html-validate-disable-next wcag/h32 -- результат оновлюється одразу, кнопка надсилання не потрібна] -->
-      <form id="filters" class="grid gap-5 border-y border-ink/20 py-6 md:grid-cols-2 lg:grid-cols-4" method="dialog">
-        <div><label class="label" for="type">Тип прикраси</label><select class="field" id="type" name="type"><option value="all">Усі типи</option><option value="ring">Каблучки</option><option value="earrings">Сережки</option><option value="pendant">Підвіски</option><option value="bracelet">Браслети</option></select></div>
-        <div><label class="label" for="metal">Метал</label><select class="field" id="metal" name="metal"><option value="all">Будь-який метал</option><option value="gold">Жовте золото</option><option value="white">Біле золото</option><option value="rose">Рожеве золото</option><option value="silver">Срібло</option></select></div>
-        <div><label class="label" for="sort">Порядок</label><select class="field" id="sort" name="sort"><option value="default">Добірка майстерні</option><option value="cheap">Спершу дешевші</option><option value="expensive">Спершу дорожчі</option></select></div>
-        <div><p><label class="label inline" for="price">Ціна до</label> <output id="price-out" class="font-semibold" for="price">40 000 грн</output></p><input class="range" id="price" name="price" type="range" min="1000" max="40000" step="500" value="40000"></div>
-        <label class="flex min-h-11 items-center gap-3 md:col-span-2 lg:col-span-3"><input class="size-5 accent-[rgb(var(--accent))]" type="checkbox" id="only-favorites" name="onlyFavorites"><span>Тільки обране (<span id="favorite-count">0</span>)</span></label>
-        <button id="reset-filters" class="btn btn-line" type="button">Скинути фільтри</button>
+      <form id="filters" class="grid gap-4 md:grid-cols-2 lg:grid-cols-4" method="dialog">
+        <div class="plate"><label class="plate-label" for="type">Тип прикраси</label><span class="plate-select"><select class="plate-field" id="type" name="type"><option value="all">Усі типи</option><option value="ring">Каблучки</option><option value="earrings">Сережки</option><option value="pendant">Підвіски</option><option value="bracelet">Браслети</option></select></span></div>
+        <div class="plate"><label class="plate-label" for="metal">Метал</label><span class="plate-select"><select class="plate-field" id="metal" name="metal"><option value="all">Будь-який метал</option><option value="gold">Жовте золото</option><option value="white">Біле золото</option><option value="rose">Рожеве золото</option><option value="silver">Срібло</option></select></span></div>
+        <div class="plate"><label class="plate-label" for="sort">Порядок</label><span class="plate-select"><select class="plate-field" id="sort" name="sort"><option value="default">Добірка майстерні</option><option value="cheap">Спершу дешевші</option><option value="expensive">Спершу дорожчі</option></select></span></div>
+        <div class="plate"><p><label class="plate-label inline" for="price">Ціна до</label> <output id="price-out" class="font-semibold" for="price">40 000 грн</output></p><input class="range" id="price" name="price" type="range" min="1000" max="40000" step="500" value="40000"></div>
+        <label class="plate-toggle md:col-span-2 lg:col-span-3"><input class="size-5 accent-[rgb(var(--accent))]" type="checkbox" id="only-favorites" name="onlyFavorites"><span>Тільки обране (<span id="favorite-count">0</span>)</span></label>
+        <button id="reset-filters" class="btn btn-line btn-round" type="button">Скинути фільтри</button>
       </form>
 
       <p id="status" class="py-4 text-ink/75" role="status">Завантажуємо каталог…</p>

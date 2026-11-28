@@ -70,19 +70,32 @@
 
   /* Вибір з кількох варіантів: радіокнопка схована, видно підпис */
   .choice { @apply relative; }
-  .choice span { @apply flex h-full min-h-12 cursor-pointer items-center gap-2 border border-ink/25 px-3 py-2 transition-colors hover:border-accent; }
+  .choice span { @apply flex h-full min-h-12 cursor-pointer items-center gap-2 rounded-2xl border border-ink/15 bg-tray px-4 py-2 transition-colors hover:border-accent; }
   .choice input:checked + span { @apply border-accent bg-accent text-onaccent; }
   .choice input:focus-visible + span { @apply outline outline-2 outline-offset-4 outline-accent; }
   .swatch { @apply size-5 shrink-0; }
 
-  .chip { @apply min-h-11 border border-ink/25 px-4 py-2 transition-colors hover:border-accent; }
+  .chip { @apply min-h-11 rounded-full border border-ink/20 px-5 py-2 transition-colors hover:border-accent; }
   .chip[aria-pressed='true'] { @apply border-accent bg-accent text-onaccent; }
 
   .label { @apply block font-semibold; }
-  .field { @apply mt-2 w-full border border-ink/30 bg-deep px-4 py-3 text-ink placeholder:text-ink/50 focus:border-accent; }
+  .field { @apply mt-2 w-full rounded-2xl border border-ink/20 bg-deep px-4 py-3 text-ink placeholder:text-ink/50 focus:border-accent; }
   .field[aria-invalid='true'] { @apply border-error; }
   .error { @apply mt-1 min-h-5 text-sm text-error; }
   .range { @apply mt-3 h-8 w-full cursor-pointer; accent-color: rgb(var(--accent)); }
+
+  /* Заокруглені таблички фільтрів у каталозі */
+  .plate { @apply rounded-3xl border border-ink/10 bg-tray px-5 py-4 transition-colors hover:border-accent/50; box-shadow: 0 12px 28px -22px rgb(35 30 48 / .5); }
+  .plate:focus-within { @apply border-accent; }
+  .plate-label { @apply block text-sm font-semibold text-ink/70; }
+  .plate-select { @apply relative mt-1 block; }
+  .plate-field { @apply block min-h-11 w-full cursor-pointer appearance-none rounded-xl border-0 bg-transparent pr-8 text-lg text-ink; }
+  .plate-field option { @apply bg-tray text-ink; }
+  /* Стрілка для браузерів без оформлюваного списку */
+  .plate-select::after { content: ''; position: absolute; right: .5rem; top: 50%; width: .55rem; height: .55rem; border: solid rgb(var(--accent)); border-width: 0 2px 2px 0; translate: 0 -70%; rotate: 45deg; pointer-events: none; }
+  .plate-toggle { @apply flex min-h-12 cursor-pointer items-center gap-3 justify-self-start self-center rounded-full border border-ink/10 bg-tray px-5 py-2 transition-colors hover:border-accent/50; }
+  .plate-toggle:has(input:checked) { @apply border-accent bg-accent/10; }
+  .btn-round { @apply rounded-full; clip-path: none; }
 
   /* Лоток: білі відділення з фото */
   .tray { @apply grid gap-5 sm:grid-cols-2 lg:grid-cols-4; }
@@ -101,10 +114,24 @@
   .fav[aria-pressed='true'] { @apply text-accent; }
   .fav.pop { animation: pop .45s ease; }
 
-  /* Перелік на головній: панель видів прилипає під шапкою */
-  .coll-nav { @apply sticky z-20 mt-6 border-b border-ink/10 bg-velvet/90 backdrop-blur; top: 69px; }
-  .coll-link { @apply block min-h-11 whitespace-nowrap border border-ink/25 bg-tray px-4 py-2 transition-colors hover:border-accent; }
-  .coll-link[aria-current='true'] { @apply border-accent bg-accent text-onaccent; }
+  /* Перелік на головній: круглі кнопки видів.
+     Від'ємний відступ top ховає кола під шапку (69px), тож прилиплими лишаються тільки назви */
+  .coll-nav { @apply sticky z-20 mt-4 border-b border-ink/10 bg-velvet; --ring: 4.5rem; top: calc(69px - var(--ring) - 22px); }
+  @screen sm { .coll-nav { --ring: 6.5rem; } }
+  .coll-row { @apply flex gap-0.5 overflow-x-auto px-2 sm:gap-10 sm:px-6; justify-content: safe center; padding-top: 16px; padding-bottom: 10px; scrollbar-width: none; }
+  .coll-link { @apply relative flex flex-col items-center gap-3 rounded-3xl; min-width: 4.5rem; }
+  .coll-photo { @apply block rounded-full border-2 border-ink/15 bg-tray; width: var(--ring); height: var(--ring); padding: 3px; transition: translate .3s ease, border-color .3s ease, box-shadow .3s ease; }
+  .coll-photo > span { @apply block size-full overflow-hidden rounded-full bg-deep; }
+  .coll-photo img { @apply size-full object-cover; transition: scale .5s ease; }
+  .coll-link:hover .coll-photo { @apply border-accent; translate: 0 -4px; box-shadow: 0 14px 24px -14px rgb(35 30 48 / .55); }
+  .coll-link:hover img { scale: 1.12; }
+  .coll-name { @apply flex h-10 items-center whitespace-nowrap rounded-full border border-ink/15 bg-tray px-2 text-xs font-semibold transition-colors sm:px-5 sm:text-base; }
+  @media (min-width: 360px) and (max-width: 639px) { .coll-name { @apply px-3; font-size: .8125rem; } }
+  .coll-link:hover .coll-name { @apply border-accent; }
+  .coll-count { @apply absolute grid size-7 place-items-center rounded-full border-2 border-velvet bg-accent text-xs font-semibold tabular-nums text-onaccent; top: -4px; left: calc(50% + var(--ring) * .22); }
+  .coll-count:empty { display: none; }
+  .coll-link[aria-current='true'] .coll-photo { @apply border-accent; box-shadow: 0 0 0 4px rgb(var(--accent) / .18); }
+  .coll-link[aria-current='true'] .coll-name { @apply border-accent bg-accent text-onaccent; }
   .coll-group { @apply pt-12; scroll-margin-top: 130px; }
 
   /* Підкладка, на якій лежить прикраса */
@@ -123,6 +150,30 @@
   .care details { @apply border-b border-ink/20; }
   .care details[open] summary::after { transform: rotate(45deg); }
   .care details p { @apply max-w-2xl pb-5 leading-relaxed text-ink/80; }
+}
+
+/* ---------- Заокруглений випадний список (Chrome та Edge; інші показують свій) ---------- */
+@supports (appearance: base-select) {
+  .plate-select::after { display: none; }
+  .plate-field, .plate-field::picker(select) { appearance: base-select; }
+  .plate-field { display: flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: transparent; }
+  .plate-field::picker-icon { content: ''; width: .55rem; height: .55rem; margin-inline: auto .5rem; border: solid rgb(var(--accent)); border-width: 0 2px 2px 0; translate: 0 -2px; rotate: 45deg; transition: rotate .25s ease, translate .25s ease; }
+  .plate-field:open::picker-icon { translate: 0 2px; rotate: 225deg; }
+  .plate-field::picker(select) { min-width: calc(anchor-size(width) + 1.5rem); margin-block: .75rem; padding: .4rem; border: 1px solid rgb(var(--ink) / .12); border-radius: 1.25rem; background: rgb(var(--tray)); box-shadow: 0 22px 44px -18px rgb(10 8 30 / .45); opacity: 0; translate: 0 -8px; transition: opacity .2s ease, translate .2s ease, overlay .2s allow-discrete, display .2s allow-discrete; }
+  .plate-field:open::picker(select) { opacity: 1; translate: 0 0; }
+  @starting-style {
+    .plate-field:open::picker(select) { opacity: 0; translate: 0 -8px; }
+  }
+  .plate-field option { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; padding: .5rem .9rem; border-radius: .85rem; background: transparent; color: rgb(var(--ink)); cursor: pointer; }
+  .plate-field option:hover, .plate-field option:focus-visible { background: rgb(var(--deep)); outline: 2px solid rgb(var(--accent)); outline-offset: -2px; }
+  .plate-field option:checked { background: rgb(var(--accent)); color: rgb(var(--on-accent)); }
+  .plate-field option::checkmark { order: 1; margin-left: auto; padding-left: .75rem; }
+  /* Кружечки з кольором металу */
+  #metal option:not([value='all'])::before { content: ''; flex: none; width: 1rem; height: 1rem; border: 1px solid rgb(35 30 48 / .25); border-radius: 50%; }
+  #metal option[value='gold']::before { background: linear-gradient(135deg, #fdeeb5, #c6962c); }
+  #metal option[value='white']::before { background: linear-gradient(135deg, #ffffff, #c9c6bc); }
+  #metal option[value='rose']::before { background: linear-gradient(135deg, #fbdccf, #c17f6c); }
+  #metal option[value='silver']::before { background: linear-gradient(135deg, #f4f7fa, #98a2ae); }
 }
 
 /* ---------- Головна: перший екран ---------- */
