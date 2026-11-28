@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  {{seo}}
+  <meta name="theme-color" content="#FAF9FC">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232F3F8F' d='M9 4h14l7 8-14 17L2 12z'/%3E%3Cpath fill='%23FFFFFF' d='M11 12h10l-5 12z' opacity='.45'/%3E%3C/svg%3E">
+  <link rel="preload" href="{{root}}assets/fonts/forum-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{root}}assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{root}}assets/styles.css">
+  <!-- Без defer: тема має застосуватися до першого показу сторінки -->
+  <script src="{{root}}js/theme-init.js"></script>
+</head>
+<body>
+  <a class="sr-only z-50 bg-accent px-4 py-2 font-semibold text-onaccent focus:not-sr-only focus:fixed focus:left-4 focus:top-4" href="#main">Перейти до вмісту</a>
+
+  <header class="sticky top-0 z-30 border-b border-ink/10 bg-velvet/90 backdrop-blur">
+    <div class="wrap flex items-center justify-between gap-4 py-3">
+      <a class="flex items-center gap-3 font-display text-3xl" href="{{home}}"{{homeCurrent}}>
+        <svg class="size-8 text-accent" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M9 4h14l7 8-14 17L2 12z"/></svg>
+        Грань
+      </a>
+      <div class="flex items-center gap-1 lg:gap-6">
+        <nav id="nav" class="absolute inset-x-0 top-full hidden border-b border-ink/15 bg-velvet px-4 py-3 lg:static lg:block lg:border-0 lg:p-0" aria-label="Головне меню">
+          <ul class="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-7">
+          {{nav}}
+          </ul>
+        </nav>
+        <button id="theme-button" class="grid size-11 place-items-center rounded-full hover:bg-ink/10" type="button" aria-pressed="false" aria-label="Темна тема">
+          <svg class="size-6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        </button>
+        <button id="menu-button" class="grid size-11 place-items-center rounded-full hover:bg-ink/10 lg:hidden" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+{{content}}
+  </main>
+
+  <footer class="border-t border-ink/15 bg-deep py-10">
+    <div class="wrap flex flex-wrap items-start justify-between gap-6">
+      <p class="max-w-sm text-ink/75"><span class="font-display text-2xl text-ink">Грань</span><br>Навчальний проєкт, 2026. Майстерня вигадана, ціни демонстраційні, нічого не продається. Фото ілюстративні.</p>
+      <nav aria-label="Меню в підвалі">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          {{footerNav}}
+        </ul>
+      </nav>
+      <details class="w-full text-sm text-ink/75">
+        <summary class="cursor-pointer py-2">Автори фото (Unsplash)</summary>
+        <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+          {{credits}}
+        </ul>
+      </details>
+    </div>
+  </footer>
+
+  {{scripts}}
+</body>
+</html>

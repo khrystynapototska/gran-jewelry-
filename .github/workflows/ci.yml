@@ -1,0 +1,41 @@
+# CI: збірка й перевірки після кожного push у main та для кожного pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Найменші потрібні права: лише читати код
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Тести та перевірки
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v7
+
+      - name: Встановити Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Встановити залежності
+        run: npm ci
+
+      - name: Збірка та тести
+        run: npm test
+
+      - name: Перевірка HTML
+        run: npm run lint:html

@@ -1,0 +1,72 @@
+<!--{"title":"Як визначити розмір каблучки на екрані — Грань","description":"Визначте розмір каблучки вдома: налаштуйте масштаб банківською карткою й накладіть каблучку на коло. Є також спосіб із ниткою.","nav":"size","scripts":["logic","size"]}-->
+    <div class="wrap pb-8 pt-12 sm:pt-16">
+      <h1 class="page-title">Визначення розміру каблучки</h1>
+      <p class="lead">Потрібні будь-яка банківська чи дисконтна картка стандартного розміру та каблучка, яка вам пасує. Результат орієнтовний: перед замовленням розмір варто перевірити кільцеміром у майстра.</p>
+      <p class="mt-4 max-w-2xl border-l-2 border-accent pl-4">Картка потрібна лише як лінійка. Не вводьте й не фотографуйте її номер. Зручно прикладати її зворотним боком догори.</p>
+      <noscript><p class="mt-6 border border-accent p-4">Вимірювання на екрані працює лише з увімкненим JavaScript.</p></noscript>
+    </div>
+
+    <section class="wrap pb-12" aria-labelledby="calibrate-title">
+      <h2 id="calibrate-title" class="text-3xl">Крок 1. Налаштуйте масштаб</h2>
+      <p class="mt-2 max-w-2xl text-ink/80">Прикладіть картку вертикально, коротшим боком угору. Рухайте повзунок, доки ширина прямокутника не збіжиться з шириною картки. Масштаб сторінки в браузері після цього не змінюйте.</p>
+      <label class="label mt-6" for="card-width">Ширина прямокутника</label>
+      <div class="flex max-w-xl items-center gap-3">
+        <button class="chip card-step" type="button" data-step="-1" aria-label="Вужче на один піксель">−</button>
+        <input class="range !mt-0" id="card-width" type="range" min="150" max="460" step="1" value="204">
+        <button class="chip card-step" type="button" data-step="1" aria-label="Ширше на один піксель">+</button>
+      </div>
+      <div id="card-area" class="mt-6">
+        <div id="card-shape" class="stage grid place-items-center border-2 border-dashed border-accent text-center text-ink/70" aria-hidden="true">Картка тут</div>
+      </div>
+      <button id="calibrated" class="btn btn-accent mt-6" type="button">Ширина збігається</button>
+    </section>
+
+    <section id="measure" class="wrap pb-16" aria-labelledby="measure-title" hidden>
+      <h2 id="measure-title" class="text-3xl" tabindex="-1">Крок 2. Накладіть каблучку</h2>
+      <p class="mt-2 max-w-2xl text-ink/80">Покладіть каблучку на коло. Змінюйте діаметр, доки коло повністю не заповнить отвір: його край має торкатися внутрішнього боку каблучки.</p>
+      <label class="label mt-6" for="diameter">Внутрішній діаметр</label>
+      <div class="flex max-w-xl items-center gap-3">
+        <button class="chip diameter-step" type="button" data-step="-0.1" aria-label="Менше на 0,1 міліметра">−</button>
+        <input class="range !mt-0" id="diameter" type="range" min="14" max="23" step="0.1" value="17">
+        <button class="chip diameter-step" type="button" data-step="0.1" aria-label="Більше на 0,1 міліметра">+</button>
+      </div>
+      <div class="mt-6 grid items-center gap-8 md:grid-cols-2">
+        <div class="stage grid h-64 place-items-center">
+          <div id="circle" class="rounded-full bg-accent" aria-hidden="true"></div>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="text-ink/75">Ваш орієнтовний розмір</p>
+          <p id="size-result" class="font-display text-7xl text-accent">—</p>
+          <dl>
+            <div class="spec"><dt>Виміряний діаметр</dt><dd id="size-diameter">—</dd></div>
+            <div class="spec"><dt>Європейська система (довжина кола)</dt><dd id="size-eu">—</dd></div>
+            <div class="spec"><dt>Американська система</dt><dd id="size-us">—</dd></div>
+          </dl>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a id="size-to-builder" class="btn btn-accent" href="constructor.html">Зібрати каблучку цього розміру</a>
+            <a id="size-to-order" class="btn btn-line" href="order.html">Додати до заявки</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-deep" aria-labelledby="thread-title">
+      <div class="wrap grid gap-10 lg:grid-cols-2">
+        <div>
+          <h2 id="thread-title" class="title">Немає каблучки? Візьміть нитку</h2>
+          <p class="lead">Обгорніть смужку паперу або нитку навколо основи пальця, позначте місце перетину та виміряйте довжину лінійкою. Нитка не повинна тиснути, але й не має бовтатися.</p>
+          <label class="label mt-6" for="thread">Довжина в міліметрах</label>
+          <input class="field max-w-xs" id="thread" type="number" inputmode="decimal" min="44" max="72" step="0.5" aria-describedby="thread-result">
+          <p id="thread-result" class="mt-3 min-h-12 text-lg" role="status">Введіть довжину від 44 до 72 мм.</p>
+        </div>
+        <div>
+          <h3 class="text-3xl">Щоб помилитися менше</h3>
+          <ul class="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-ink/80 marker:text-accent">
+            <li>Міряйте ввечері: зранку та на холоді пальці тонші, а в спеку товщі.</li>
+            <li>Перевірте саме той палець і ту руку, де носитимете прикрасу.</li>
+            <li>Для широкої шинки зазвичай потрібен трохи більший розмір, ніж для вузької.</li>
+            <li>Повторіть вимірювання двічі. Якщо результати різні, порадьтеся з майстром.</li>
+          </ul>
+        </div>
+      </div>
+    </section>

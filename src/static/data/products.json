@@ -1,0 +1,330 @@
+[
+  {
+    "id": "ring-dnipro",
+    "name": "Каблучка «Дніпро»",
+    "type": "ring",
+    "metal": "white585",
+    "stone": "sapphire",
+    "shape": "oval",
+    "price": 16250,
+    "width": 2.5,
+    "description": "Овальний сапфір у прямокутному ореолі дрібних каменів на білому золоті."
+  },
+  {
+    "id": "earrings-rosa",
+    "name": "Сережки «Роса»",
+    "type": "earrings",
+    "metal": "silver925",
+    "stone": "zirconia",
+    "shape": "round",
+    "price": 1650,
+    "description": "Срібні пусети: круглий фіаніт в обрамленні дрібних камінців."
+  },
+  {
+    "id": "pendant-kalyna",
+    "name": "Підвіска «Калина»",
+    "type": "pendant",
+    "metal": "white585",
+    "stone": "ruby",
+    "shape": "oval",
+    "price": 14800,
+    "description": "Рубін-крапля в крапановій оправі. Ланцюжок підбирається окремо."
+  },
+  {
+    "id": "bracelet-lanka",
+    "name": "Браслет «Ланка»",
+    "type": "bracelet",
+    "metal": "yellow585",
+    "stone": "none",
+    "shape": "round",
+    "price": 18900,
+    "description": "Браслет із видовжених ланок-скріпок без вставок."
+  },
+  {
+    "id": "ring-lis",
+    "name": "Каблучка «Ліс»",
+    "type": "ring",
+    "metal": "yellow585",
+    "stone": "emerald",
+    "shape": "emerald",
+    "price": 19040,
+    "width": 3,
+    "description": "Квадратний смарагд, вставлений під кутом у широку шинку з жовтого золота."
+  },
+  {
+    "id": "ring-tysha",
+    "name": "Обручка «Тиша»",
+    "type": "ring",
+    "metal": "yellow585",
+    "stone": "none",
+    "shape": "round",
+    "price": 15840,
+    "width": 4,
+    "description": "Класична обручка з тонким рельєфом по краях. На фото пара, ціна за одну."
+  },
+  {
+    "id": "earrings-buzok",
+    "name": "Сережки «Бузок»",
+    "type": "earrings",
+    "metal": "yellow585",
+    "stone": "amethyst",
+    "shape": "round",
+    "price": 12400,
+    "description": "Пусети-квіти: аметистові пелюстки навколо зеленого кабошона."
+  },
+  {
+    "id": "pendant-krona",
+    "name": "Підвіска «Крона»",
+    "type": "pendant",
+    "metal": "silver925",
+    "stone": "none",
+    "shape": "round",
+    "price": 1200,
+    "description": "Дерево життя у срібному колі на тонкому ланцюжку."
+  },
+  {
+    "id": "ring-zorya",
+    "name": "Каблучка «Зоря»",
+    "type": "ring",
+    "metal": "rose585",
+    "stone": "diamond",
+    "shape": "oval",
+    "price": 23500,
+    "width": 2,
+    "description": "Овальний діамант на вузькій шинці з рядом дрібних кульок."
+  },
+  {
+    "id": "bracelet-nich",
+    "name": "Браслет «Ніч»",
+    "type": "bracelet",
+    "metal": "white585",
+    "stone": "sapphire",
+    "shape": "round",
+    "price": 27400,
+    "description": "Сапфіри в ореолі прозорих каменів. На фото із сережками, ціна лише за браслет."
+  },
+  {
+    "id": "ring-ranok",
+    "name": "Каблучка «Ранок»",
+    "type": "ring",
+    "metal": "silver925",
+    "stone": "zirconia",
+    "shape": "round",
+    "price": 2380,
+    "width": 3,
+    "description": "Тонка срібна каблучка з круглим фіанітом."
+  },
+  {
+    "id": "earrings-svitlo",
+    "name": "Сережки «Світло»",
+    "type": "earrings",
+    "metal": "yellow585",
+    "stone": "diamond",
+    "shape": "round",
+    "price": 38600,
+    "description": "Пусети-квіти: круглий діамант у віночку з жовтого золота."
+  },
+  {
+    "id": "ring-zhar",
+    "name": "Каблучка «Жар»",
+    "type": "ring",
+    "metal": "white585",
+    "stone": "ruby",
+    "shape": "round",
+    "price": 17150,
+    "width": 2.5,
+    "description": "Великий червоний рубін і два прозорі камені з боків."
+  },
+  {
+    "id": "earrings-kolo",
+    "name": "Сережки «Коло»",
+    "type": "earrings",
+    "metal": "yellow585",
+    "stone": "none",
+    "shape": "round",
+    "price": 8600,
+    "description": "Невеликі кільця з гранованим профілем."
+  },
+  {
+    "id": "pendant-sertse",
+    "name": "Підвіска «Серце»",
+    "type": "pendant",
+    "metal": "white585",
+    "stone": "diamond",
+    "shape": "round",
+    "price": 21500,
+    "description": "Контур серця, викладений дрібними діамантами, на ланцюжку."
+  },
+  {
+    "id": "bracelet-promin",
+    "name": "Браслет «Промінь»",
+    "type": "bracelet",
+    "metal": "yellow585",
+    "stone": "zirconia",
+    "shape": "round",
+    "price": 14200,
+    "description": "Жорсткий браслет із чотирма каменями шампанського кольору."
+  },
+  {
+    "id": "ring-pelustka",
+    "name": "Каблучка «Пелюстка»",
+    "type": "ring",
+    "metal": "white585",
+    "stone": "amethyst",
+    "shape": "oval",
+    "price": 14100,
+    "width": 3,
+    "description": "Квітка з аметистовими й медовими пелюстками в обрамленні дрібних каменів."
+  },
+  {
+    "id": "earrings-med",
+    "name": "Сережки «Мед»",
+    "type": "earrings",
+    "metal": "yellow585",
+    "stone": "none",
+    "shape": "oval",
+    "price": 11200,
+    "description": "Об’ємні гладкі краплі з дзеркальним поліруванням."
+  },
+  {
+    "id": "pendant-sad",
+    "name": "Підвіска «Сад»",
+    "type": "pendant",
+    "metal": "yellow585",
+    "stone": "emerald",
+    "shape": "emerald",
+    "price": 16900,
+    "description": "Прямокутний смарагд на тонкому ланцюжку."
+  },
+  {
+    "id": "bracelet-snih",
+    "name": "Браслет «Сніг»",
+    "type": "bracelet",
+    "metal": "white585",
+    "stone": "diamond",
+    "shape": "round",
+    "price": 39500,
+    "description": "Тенісний браслет: суцільна доріжка діамантів."
+  },
+  {
+    "id": "ring-hvylia",
+    "name": "Каблучка «Хвиля»",
+    "type": "ring",
+    "metal": "silver925",
+    "stone": "zirconia",
+    "shape": "round",
+    "price": 2330,
+    "width": 2.5,
+    "description": "Переплетена срібна шинка з доріжкою дрібних фіанітів."
+  },
+  {
+    "id": "earrings-miata",
+    "name": "Сережки «М’ята»",
+    "type": "earrings",
+    "metal": "yellow585",
+    "stone": "emerald",
+    "shape": "oval",
+    "price": 17800,
+    "description": "Зелені камені-серця в обрамленні, що гойдаються на кільцях."
+  },
+  {
+    "id": "pendant-more",
+    "name": "Підвіска «Море»",
+    "type": "pendant",
+    "metal": "silver925",
+    "stone": "sapphire",
+    "shape": "oval",
+    "price": 6200,
+    "description": "Синій камінь-серце під прозорою краплею на крученому ланцюжку."
+  },
+  {
+    "id": "bracelet-malyna",
+    "name": "Браслет «Малина»",
+    "type": "bracelet",
+    "metal": "silver925",
+    "stone": "ruby",
+    "shape": "round",
+    "price": 3900,
+    "description": "Тонкий ланцюжок із сердечками та малиновими камінцями."
+  },
+  {
+    "id": "earrings-vechir",
+    "name": "Сережки «Вечір»",
+    "type": "earrings",
+    "metal": "rose585",
+    "stone": "zirconia",
+    "shape": "oval",
+    "price": 9400,
+    "description": "Довгі сережки з димчастими краплями та прозорими каменями."
+  },
+  {
+    "id": "pendant-inii",
+    "name": "Підвіска «Іній»",
+    "type": "pendant",
+    "metal": "silver925",
+    "stone": "zirconia",
+    "shape": "round",
+    "price": 2450,
+    "description": "Круглий фіаніт у квадратному ореолі з заокругленими кутами."
+  },
+  {
+    "id": "bracelet-zorepad",
+    "name": "Браслет «Зорепад»",
+    "type": "bracelet",
+    "metal": "rose585",
+    "stone": "zirconia",
+    "shape": "round",
+    "price": 10800,
+    "description": "Подвійний тонкий ланцюжок із п’ятьма прозорими каменями."
+  },
+  {
+    "id": "earrings-yahoda",
+    "name": "Сережки «Ягода»",
+    "type": "earrings",
+    "metal": "yellow585",
+    "stone": "ruby",
+    "shape": "round",
+    "price": 13600,
+    "description": "Пусети з круглими рубінами. Кільця на фото в ціну не входять."
+  },
+  {
+    "id": "pendant-sontse",
+    "name": "Підвіска «Сонце»",
+    "type": "pendant",
+    "metal": "yellow585",
+    "stone": "none",
+    "shape": "round",
+    "price": 12700,
+    "description": "Круглий медальйон. Другий ланцюжок на фото в ціну не входить."
+  },
+  {
+    "id": "bracelet-ozero",
+    "name": "Браслет «Озеро»",
+    "type": "bracelet",
+    "metal": "yellow585",
+    "stone": "sapphire",
+    "shape": "oval",
+    "price": 32600,
+    "description": "Ряд великих овальних каменів глибокого синього кольору."
+  },
+  {
+    "id": "pendant-sutinky",
+    "name": "Підвіска «Сутінки»",
+    "type": "pendant",
+    "metal": "white585",
+    "stone": "amethyst",
+    "shape": "emerald",
+    "price": 19300,
+    "description": "Великий восьмикутний аметист у графічній рамці. Без ланцюжка."
+  },
+  {
+    "id": "bracelet-krytsia",
+    "name": "Браслет «Криця»",
+    "type": "bracelet",
+    "metal": "silver925",
+    "stone": "none",
+    "shape": "round",
+    "price": 2100,
+    "description": "Міцний якірний ланцюг із гранованими ланками."
+  }
+]
