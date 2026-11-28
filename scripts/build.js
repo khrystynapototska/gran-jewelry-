@@ -6,12 +6,13 @@ const { execFileSync } = require('node:child_process');
 const ROOT = path.join(__dirname, '..');
 // Адреса опублікованого сайту. Потрапляє в canonical, Open Graph, sitemap і robots.txt.
 const SITE = process.env.SITE_URL || 'https://gran-jewelry.vercel.app/';
+// Останнє поле — контур значка для мобільного меню (полотно 24×24)
 const NAV = [
-  ['catalog', 'catalog.html', 'Каталог'],
-  ['constructor', 'constructor.html', 'Конструктор'],
-  ['size', 'size.html', 'Розмір'],
-  ['care', 'care.html', 'Догляд і проби'],
-  ['order', 'order.html', 'Замовити']
+  ['catalog', 'catalog.html', 'Каталог', 'M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z'],
+  ['constructor', 'constructor.html', 'Конструктор', 'M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM9.5 3h5L16 5l-4 4-4-4z'],
+  ['size', 'size.html', 'Розмір', 'M3 15.5 15.5 3 21 8.5 8.5 21zM7 11.5 9 13.5M10 8.5l2.5 2.5M13 5.5l2 2'],
+  ['care', 'care.html', 'Догляд і проби', 'M12 3.5c3.5 4.2 6 7.3 6 10.7a6 6 0 0 1-12 0c0-3.4 2.5-6.5 6-10.7zM9.2 14.5a3 3 0 0 0 2.6 2.7'],
+  ['order', 'order.html', 'Замовити', 'M5.5 8.5h13l-1 11.5h-11zM9 11V7a3 3 0 0 1 6 0v4']
 ];
 const FONTS = [
   ['@fontsource/forum', ['forum-cyrillic-400-normal.woff2', 'forum-cyrillic-ext-400-normal.woff2', 'forum-latin-400-normal.woff2']],
@@ -31,8 +32,8 @@ const credits = [...new Map(require(from('src', 'photo-credits.json')).map((item
 const dist = (...parts) => from('dist', ...parts);
 
 function menu(current, root) {
-  return NAV.map(([key, file, label]) =>
-    `<li><a class="nav-link" href="${root}${file}"${key === current ? ' aria-current="page"' : ''}>${label}</a></li>`).join('\n          ');
+  return NAV.map(([key, file, label, icon]) =>
+    `<li><a class="nav-link" href="${root}${file}"${key === current ? ' aria-current="page"' : ''}><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg><span>${label}</span></a></li>`).join('\n          ');
 }
 
 function renderPage(file, layout) {

@@ -7,7 +7,7 @@
   <meta name="description" content="{{description}}">
   {{seo}}
   <meta name="theme-color" content="#FAF9FC">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232F3F8F' d='M9 4h14l7 8-14 17L2 12z'/%3E%3Cpath fill='%23FFFFFF' d='M11 12h10l-5 12z' opacity='.45'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="64x64" href="{{root}}images/logo-sapphire-icon.png">
   <link rel="preload" href="{{root}}assets/fonts/forum-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{root}}assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{root}}assets/styles.css">
@@ -19,12 +19,16 @@
 
   <header class="sticky top-0 z-30 border-b border-ink/10 bg-velvet">
     <div class="wrap flex items-center justify-between gap-4 py-3">
-      <a class="flex items-center gap-3 font-display text-3xl" href="{{home}}"{{homeCurrent}}>
-        <svg class="size-8 text-accent" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M9 4h14l7 8-14 17L2 12z"/></svg>
+      <a class="logo flex items-center gap-2 font-display text-3xl" href="{{home}}"{{homeCurrent}}>
+        <!-- Кадри оберту сапфіра відрендерені з js/gem3d.js -->
+        <span class="logo-mark" aria-hidden="true">
+          <span class="logo-gem"></span>
+          <svg class="logo-glint" viewBox="-10 -10 20 20"><path fill="#fff" d="M0-10 1.4-1.4 10 0 1.4 1.4 0 10-1.4 1.4-10 0-1.4-1.4Z"/></svg>
+        </span>
         Грань
       </a>
       <div class="flex items-center gap-1 lg:gap-6">
-        <nav id="nav" class="absolute inset-x-0 top-full hidden border-b border-ink/15 bg-velvet px-4 py-3 lg:static lg:block lg:border-0 lg:p-0" aria-label="Головне меню">
+        <nav id="nav" class="menu hidden lg:block" aria-label="Головне меню">
           <ul class="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-7">
           {{nav}}
           </ul>
@@ -33,12 +37,14 @@
           <svg class="size-6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
         </button>
         <button id="menu-button" class="grid size-11 place-items-center rounded-full hover:bg-ink/10 lg:hidden" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
-          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="burger-open" d="M4 7h16M4 12h16M4 17h16"/><path class="burger-close" d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
     </div>
     <div class="progress" aria-hidden="true"></div>
   </header>
+  <!-- Затемнення під відкритим мобільним меню -->
+  <div id="menu-backdrop" class="menu-backdrop" hidden></div>
 
   <main id="main">
 {{content}}

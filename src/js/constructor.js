@@ -1,4 +1,4 @@
-/* Конструктор каблучки. Ціна — у logic.js, малюнок — у draw.js. */
+/* Конструктор каблучки. Ціна — у logic.js, 3D-модель — у ring3d.js, запасний ескіз — у draw.js. */
 (function () {
   'use strict';
 
@@ -68,10 +68,23 @@
     byId('preview-title').textContent = `Ескіз. ${describeRing(ring)}`;
   }
 
+  // 3D-модель; якщо браузер її не покаже, лишається ескіз
+  const model = window.RingView.mount();
+  if (model) {
+    byId('ring-preview').setAttribute('hidden', '');
+    // Напис видно на самій каблучці; текст під нею лишається тільки для читачів екрана
+    byId('engraving-caption').classList.add('sr-only');
+    byId('engraving-preview').classList.add('sr-only');
+  }
+
+  // Коли людина пише гравіювання, камера сама повертається до напису
+  form.elements.engraving.addEventListener('focus', () => model?.view('text'));
+
   function update() {
     const ring = readRing();
     const price = priceRing(ring);
     drawRing(ring);
+    model?.show(ring);
 
     byId('width-out').textContent = `${formatNumber(ring.width)} мм`;
     byId('size-out').textContent = formatNumber(ring.size);

@@ -1,13 +1,18 @@
-<!--{"title":"Як визначити розмір каблучки на екрані — Грань","description":"Визначте розмір каблучки вдома: налаштуйте масштаб банківською карткою й накладіть каблучку на коло. Є також спосіб із ниткою.","nav":"size","scripts":["logic","size"]}-->
+<!--{"title":"Як визначити розмір каблучки вдома — Грань","description":"Три способи визначити розмір каблучки вдома: на екрані, лінійкою або смужкою паперу. Поради проти помилок і таблиця розмірів.","nav":"size","scripts":["logic","size"]}-->
     <div class="wrap pb-8 pt-12 sm:pt-16">
       <h1 class="page-title">Визначення розміру каблучки</h1>
-      <p class="lead">Потрібні будь-яка банківська чи дисконтна картка стандартного розміру та каблучка, яка вам пасує. Результат орієнтовний: перед замовленням розмір варто перевірити кільцеміром у майстра.</p>
-      <p class="mt-4 max-w-2xl border-l-2 border-accent pl-4">Картка потрібна лише як лінійка. Не вводьте й не фотографуйте її номер. Зручно прикладати її зворотним боком догори.</p>
+      <p class="lead">В Україні розмір каблучки — це її внутрішній діаметр у міліметрах: у каблучки 17-го розміру отвір завширшки 17 мм. Оберіть спосіб за тим, що маєте під рукою. Результат орієнтовний, тому перед замовленням розмір варто перевірити кільцеміром у майстра.</p>
+      <nav class="mt-8 grid gap-4 md:grid-cols-3" aria-label="Способи визначення розміру">
+        <a class="plate block" href="#on-screen"><span class="block font-display text-2xl">Каблучка й картка</span><span class="mt-1 block text-ink/75">Накладіть каблучку на коло прямо на екрані.</span></a>
+        <a class="plate block" href="#ruler"><span class="block font-display text-2xl">Каблучка й лінійка</span><span class="mt-1 block text-ink/75">Виміряйте отвір каблучки. Найшвидший спосіб.</span></a>
+        <a class="plate block" href="#paper"><span class="block font-display text-2xl">Смужка паперу</span><span class="mt-1 block text-ink/75">Коли каблучки під рукою немає.</span></a>
+      </nav>
       <noscript><p class="mt-6 border border-accent p-4">Вимірювання на екрані працює лише з увімкненим JavaScript.</p></noscript>
     </div>
 
-    <section class="wrap pb-12" aria-labelledby="calibrate-title">
-      <h2 id="calibrate-title" class="text-3xl">Крок 1. Налаштуйте масштаб</h2>
+    <section id="on-screen" class="wrap scroll-mt-24 pb-12" aria-labelledby="calibrate-title">
+      <h2 id="calibrate-title" class="text-3xl">На екрані. Крок 1: налаштуйте масштаб</h2>
+      <p class="mt-2 max-w-2xl rounded-2xl bg-deep px-5 py-3">Потрібна банківська чи дисконтна картка стандартного розміру. Вона слугує лише лінійкою: не вводьте й не фотографуйте її номер. Зручно прикладати її зворотним боком догори.</p>
       <p class="mt-2 max-w-2xl text-ink/80">Прикладіть картку вертикально, коротшим боком угору. Рухайте повзунок, доки ширина прямокутника не збіжиться з шириною картки. Масштаб сторінки в браузері після цього не змінюйте.</p>
       <label class="label mt-6" for="card-width">Ширина прямокутника</label>
       <div class="flex max-w-xl items-center gap-3">
@@ -50,23 +55,99 @@
       </div>
     </section>
 
-    <section class="section bg-deep" aria-labelledby="thread-title">
-      <div class="wrap grid gap-10 lg:grid-cols-2">
+    <section id="ruler" class="section scroll-mt-20 bg-deep" aria-labelledby="ruler-title">
+      <div class="wrap grid items-center gap-10 lg:grid-cols-2">
         <div>
-          <h2 id="thread-title" class="title">Немає каблучки? Візьміть нитку</h2>
-          <p class="lead">Обгорніть смужку паперу або нитку навколо основи пальця, позначте місце перетину та виміряйте довжину лінійкою. Нитка не повинна тиснути, але й не має бовтатися.</p>
-          <label class="label mt-6" for="thread">Довжина в міліметрах</label>
+          <h2 id="ruler-title" class="title">Є каблучка й лінійка</h2>
+          <ol class="steps">
+            <li>Візьміть каблучку, яка добре сидить саме на тому пальці, для якого шукаєте нову.</li>
+            <li>Покладіть її на лінійку так, щоб нульова позначка торкалася внутрішнього краю.</li>
+            <li>Виміряйте отвір через центр, у найширшому місці. Товщину металу не враховуйте.</li>
+            <li>Отримані міліметри і є розміром. Штангенциркуль виміряє точніше за лінійку.</li>
+          </ol>
+        </div>
+        <svg class="mx-auto w-full max-w-md text-ink" viewBox="0 0 360 250" role="img" aria-labelledby="ruler-picture">
+          <title id="ruler-picture">Каблучка на лінійці: стрілка показує внутрішній діаметр без товщини металу</title>
+          <circle cx="180" cy="105" r="82" fill="none" stroke="#C9A44C" stroke-width="18"/>
+          <path class="stroke-accent" d="M107 105h146M121 96l-14 9 14 9M239 96l14 9-14 9" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="stroke-accent" d="M107 105v103M253 105v103" fill="none" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <rect x="20" y="208" width="320" height="34" rx="8" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>
+          <path d="M35 208v14M53 208v8M71 208v8M89 208v8M107 208v14M125 208v8M143 208v8M161 208v8M179 208v14M197 208v8M215 208v8M233 208v8M253 208v14M271 208v8M289 208v8M307 208v8M325 208v14" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5"/>
+          <text x="180" y="134" text-anchor="middle" font-size="15" fill="currentColor"><tspan x="180">внутрішній</tspan><tspan x="180" dy="19">діаметр</tspan></text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="paper" class="section scroll-mt-20" aria-labelledby="thread-title">
+      <div class="wrap grid items-start gap-10 lg:grid-cols-2">
+        <div>
+          <h2 id="thread-title" class="title">Немає каблучки? Смужка паперу</h2>
+          <p class="lead">Беріть саме папір: нитка розтягується, і результат виходить неточним.</p>
+          <ol class="steps">
+            <li>Виріжте смужку паперу завдовжки близько 10 см і завширшки 5 мм.</li>
+            <li>Обгорніть нею основу пальця. Смужка має прилягати, але не тиснути.</li>
+            <li>Перевірте, що готове паперове кільце проходить через суглоб.</li>
+            <li>Позначте, де кінці сходяться, розправте смужку й виміряйте лінійкою довжину до позначки.</li>
+          </ol>
+        </div>
+        <div class="plate lg:mt-4">
+          <label class="plate-label" for="thread">Довжина до позначки в міліметрах</label>
           <input class="field max-w-xs" id="thread" type="number" inputmode="decimal" min="44" max="72" step="0.5" aria-describedby="thread-result">
           <p id="thread-result" class="mt-3 min-h-12 text-lg" role="status">Введіть довжину від 44 до 72 мм.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="section bg-deep" aria-labelledby="tips-title">
+      <div class="wrap grid gap-10 lg:grid-cols-2">
         <div>
-          <h3 class="text-3xl">Щоб помилитися менше</h3>
-          <ul class="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-ink/80 marker:text-accent">
-            <li>Міряйте ввечері: зранку та на холоді пальці тонші, а в спеку товщі.</li>
-            <li>Перевірте саме той палець і ту руку, де носитимете прикрасу.</li>
-            <li>Для широкої шинки зазвичай потрібен трохи більший розмір, ніж для вузької.</li>
-            <li>Повторіть вимірювання двічі. Якщо результати різні, порадьтеся з майстром.</li>
+          <h2 id="tips-title" class="title">Щоб не помилитися</h2>
+          <ul class="mt-6 list-disc space-y-3 pl-5 leading-relaxed text-ink/80 marker:text-accent">
+            <li>Міряйте теплі руки в кімнаті зі звичайною температурою: на холоді пальці тоншають.</li>
+            <li>Виміряйте тричі в різний час, наприклад зранку, вдень і ввечері, та візьміть середнє.</li>
+            <li>Міряйте саме той палець і ту руку, де носитимете каблучку. На робочій руці пальці часто трохи товщі.</li>
+            <li>Каблучка має вільно проходити через суглоб, щоб її можна було надіти й зняти.</li>
+            <li>Широка каблучка (від 6 мм) сидить щільніше: зазвичай беруть приблизно на пів розміру більше.</li>
+            <li>Якщо вагаєтеся, оберіть більший розмір і порадьтеся з майстром.</li>
           </ul>
+        </div>
+        <div>
+          <h2 class="title">Каблучка в подарунок</h2>
+          <ul class="mt-6 list-disc space-y-3 pl-5 leading-relaxed text-ink/80 marker:text-accent">
+            <li>Позичте каблучку, яку людина вже носить, і виміряйте її отвір. Звірте, на якому пальці й руці її носять: на іншому пальці розмір може не збігтися.</li>
+            <li>Обережно розпитайте близьких друзів або рідних: можливо, вони знають розмір.</li>
+            <li>Під час спільної прогулянки зазирніть у ювелірний відділ і запропонуйте приміряти кілька каблучок, ніби обираєте подарунок для когось іншого.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="chart-title">
+      <div class="wrap max-w-3xl">
+        <h2 id="chart-title" class="title">Таблиця розмірів</h2>
+        <p class="lead">Значення обчислені з діаметра й округлені. У різних виробників таблиці можуть трохи відрізнятися.</p>
+        <div class="mt-6 overflow-x-auto rounded-3xl border border-ink/10 bg-tray px-4 py-2">
+          <table class="table size-table">
+            <caption class="sr-only">Відповідність українських, європейських та американських розмірів каблучок</caption>
+            <thead><tr><th scope="col">Україна (діаметр, мм)</th><th scope="col">Європа (коло, мм)</th><th scope="col">США</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">15</th><td>47,1</td><td>4</td></tr>
+              <tr><th scope="row">15,5</th><td>48,7</td><td>5</td></tr>
+              <tr><th scope="row">16</th><td>50,3</td><td>5,5</td></tr>
+              <tr><th scope="row">16,5</th><td>51,8</td><td>6</td></tr>
+              <tr><th scope="row">17</th><td>53,4</td><td>6,5</td></tr>
+              <tr><th scope="row">17,5</th><td>55,0</td><td>7</td></tr>
+              <tr><th scope="row">18</th><td>56,5</td><td>8</td></tr>
+              <tr><th scope="row">18,5</th><td>58,1</td><td>8,5</td></tr>
+              <tr><th scope="row">19</th><td>59,7</td><td>9</td></tr>
+              <tr><th scope="row">19,5</th><td>61,3</td><td>9,5</td></tr>
+              <tr><th scope="row">20</th><td>62,8</td><td>10,5</td></tr>
+              <tr><th scope="row">20,5</th><td>64,4</td><td>11</td></tr>
+              <tr><th scope="row">21</th><td>66,0</td><td>11,5</td></tr>
+              <tr><th scope="row">21,5</th><td>67,5</td><td>12</td></tr>
+              <tr><th scope="row">22</th><td>69,1</td><td>13</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

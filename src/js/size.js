@@ -1,4 +1,4 @@
-/* Визначення розміру каблучки: калібрування карткою та спосіб із ниткою. */
+/* Визначення розміру каблучки: калібрування карткою та спосіб зі смужкою паперу. */
 (function () {
   'use strict';
 
@@ -74,7 +74,7 @@
     byId('measure-title').focus();
   });
 
-  // ---------- Спосіб із ниткою ----------
+  // ---------- Спосіб зі смужкою паперу ----------
   byId('thread').addEventListener('input', (event) => {
     const output = byId('thread-result');
     const info = sizeFromCircumference(Number(event.target.value));

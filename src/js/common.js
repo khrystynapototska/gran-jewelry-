@@ -5,11 +5,17 @@
   // ---------- Мобільне меню ----------
   const menuButton = document.getElementById('menu-button');
   const nav = document.getElementById('nav');
+  const backdrop = document.getElementById('menu-backdrop');
   function setMenu(open) {
     nav.classList.toggle('hidden', !open);
+    backdrop.hidden = !open;
     menuButton.setAttribute('aria-expanded', String(open));
   }
   menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+  backdrop.addEventListener('click', () => setMenu(false));
+  // Після переходу чи повороту телефона меню не лишається відкритим
+  nav.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
+  root.matchMedia('(min-width: 1024px)').addEventListener('change', () => setMenu(false));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
       setMenu(false);

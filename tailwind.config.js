@@ -2,7 +2,7 @@
 const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 module.exports = {
-  content: ['./src/layout.html', './src/pages/*.html', './src/js/*.js'],
+  content: ['./src/layout.html', './src/pages/*.html', './src/js/*.js', './scripts/build.js'], // у build.js — розмітка меню
   theme: {
     extend: {
       colors: {

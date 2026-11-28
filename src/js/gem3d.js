@@ -95,26 +95,13 @@
     sapphire: { tint: [0.24, 0.43, 0.93], ior: 1.77, fire: 0.018, depth: 0.74 },
     emerald: { tint: [0.16, 0.83, 0.54], ior: 1.58, fire: 0.014, depth: 0.68 },
     ruby: { tint: [0.93, 0.14, 0.28], ior: 1.77, fire: 0.018, depth: 0.7 },
-    diamond: { tint: [0.965, 0.982, 1.0], ior: 2.42, fire: 0.06, depth: 0.35 }
+    diamond: { tint: [0.965, 0.982, 1.0], ior: 2.42, fire: 0.06, depth: 0.35 },
+    zirconia: { tint: [0.93, 0.965, 0.985], ior: 2.16, fire: 0.045, depth: 0.4 },
+    amethyst: { tint: [0.66, 0.38, 0.9], ior: 1.55, fire: 0.013, depth: 0.7 }
   };
 
-  const VERTEX = `#version 300 es
-in vec2 position;
-void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
-
-  const FRAGMENT = `#version 300 es
-precision highp float;
-#define MAX_PLANES ${MAX_PLANES}
-uniform vec4 planes[MAX_PLANES];
-uniform int planeCount;
-uniform vec2 size;
-uniform mat3 toGem;     // зі світу в координати каменя
-uniform mat3 lamps;     // поворот джерел світла за курсором
-uniform vec3 absorb;
-uniform float ior;
-uniform float fire;
-out vec4 color;
-
+  // Спільне для каменя на головній і 3D-каблучки (ring3d.js): джерела світла
+  const STUDIO_GLSL = `uniform mat3 lamps;     // поворот джерел світла
 float panel(vec3 d, vec3 center, float inner, float outer) {
   return smoothstep(outer, inner, 1.0 - dot(d, normalize(center)));
 }
@@ -131,32 +118,19 @@ vec3 studio(vec3 world) {
   light += vec3(5.0) * panel(d, vec3(0.28, 0.45, 0.85), 0.002, 0.010);
   light += vec3(4.0) * panel(d, vec3(-0.30, -0.25, 0.92), 0.002, 0.009);
   return light;
-}
+}`;
+
+  // Спільна оптика каменя. Потребує STUDIO_GLSL перед собою
+  const OPTICS_GLSL = `#define MAX_PLANES ${MAX_PLANES}
+uniform vec4 planes[MAX_PLANES];
+uniform int planeCount;
+uniform vec3 absorb;
+uniform float ior;
+uniform float fire;
 
 float fresnel(float cosine) {
   float base = pow((ior - 1.0) / (ior + 1.0), 2.0);
   return base + (1.0 - base) * pow(1.0 - clamp(cosine, 0.0, 1.0), 5.0);
-}
-
-bool enter(vec3 from, vec3 ray, out float near, out vec3 normal) {
-  near = -1e9;
-  float far = 1e9;
-  for (int i = 0; i < MAX_PLANES; i++) {
-    if (i >= planeCount) break;
-    float facing = dot(ray, planes[i].xyz);
-    float gap = planes[i].w - dot(from, planes[i].xyz);
-    if (abs(facing) < 1e-6) {
-      if (gap < 0.0) return false;
-      continue;
-    }
-    float t = gap / facing;
-    if (facing < 0.0) {
-      if (t > near) { near = t; normal = planes[i].xyz; }
-    } else {
-      far = min(far, t);
-    }
-  }
-  return near < far && near > 0.0;
 }
 
 float leave(vec3 from, vec3 ray, out vec3 normal) {
@@ -171,14 +145,8 @@ float leave(vec3 from, vec3 ray, out vec3 normal) {
   return max(far, 0.0);
 }
 
-vec3 trace(vec3 from, vec3 ray, out bool hit) {
-  float t;
-  vec3 normal;
-  hit = enter(from, ray, t, normal);
-  if (!hit) return vec3(0.0);
-
-  mat3 toWorld = transpose(toGem);
-  vec3 point = from + ray * t;
+// Промінь уже на поверхні каменя: частина відбивається, решта кілька разів гуляє всередині
+vec3 shadeGem(vec3 point, vec3 ray, vec3 normal, mat3 toWorld) {
   float shine = fresnel(-dot(ray, normal));
   vec3 result = shine * studio(toWorld * reflect(ray, normal));
   vec3 strength = vec3(1.0 - shine);
@@ -204,6 +172,47 @@ vec3 trace(vec3 from, vec3 ray, out bool hit) {
     inside = reflect(inside, face);
   }
   return result + strength * studio(toWorld * inside) * 0.7;
+}`;
+
+  const VERTEX = `#version 300 es
+in vec2 position;
+void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
+
+  const FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 size;
+uniform mat3 toGem;     // зі світу в координати каменя
+out vec4 color;
+${STUDIO_GLSL}
+${OPTICS_GLSL}
+
+bool enter(vec3 from, vec3 ray, out float near, out vec3 normal) {
+  near = -1e9;
+  float far = 1e9;
+  for (int i = 0; i < MAX_PLANES; i++) {
+    if (i >= planeCount) break;
+    float facing = dot(ray, planes[i].xyz);
+    float gap = planes[i].w - dot(from, planes[i].xyz);
+    if (abs(facing) < 1e-6) {
+      if (gap < 0.0) return false;
+      continue;
+    }
+    float t = gap / facing;
+    if (facing < 0.0) {
+      if (t > near) { near = t; normal = planes[i].xyz; }
+    } else {
+      far = min(far, t);
+    }
+  }
+  return near < far && near > 0.0;
+}
+
+vec3 trace(vec3 from, vec3 ray, out bool hit) {
+  float t;
+  vec3 normal;
+  hit = enter(from, ray, t, normal);
+  if (!hit) return vec3(0.0);
+  return shadeGem(from + ray * t, ray, normal, transpose(toGem));
 }
 
 void main() {
@@ -301,5 +310,5 @@ void main() {
     return { setStone, render };
   }
 
-  return { gemPlanes, create, STONES, MAX_PLANES };
+  return { gemPlanes, create, rotation, STONES, MAX_PLANES, STUDIO_GLSL, OPTICS_GLSL };
 });

@@ -65,8 +65,25 @@
   .btn-line { @apply bg-ink/10 text-ink hover:bg-ink/20; }
 
   .text-link { @apply underline decoration-accent/70 decoration-1 underline-offset-4 hover:decoration-2; }
-  .nav-link { @apply block px-1 py-2 text-ink/85 decoration-accent decoration-2 underline-offset-8 hover:underline; }
-  .nav-link[aria-current='page'] { @apply text-ink underline; }
+  /* Меню: на телефоні — картка з великими рядками, на широкому екрані — звичайний рядок */
+  .menu { @apply absolute inset-x-3 top-full mt-2 overflow-y-auto rounded-3xl border border-ink/10 bg-tray p-2; max-height: calc(100vh - 6rem); box-shadow: 0 28px 50px -20px rgb(10 8 30 / .45); }
+  .nav-link { @apply flex min-h-14 items-center gap-4 rounded-2xl px-3 text-lg text-ink transition-colors; }
+  .nav-link:hover, .nav-link:active { @apply bg-deep; }
+  .nav-link::after { content: ''; width: .5rem; height: .5rem; margin-left: auto; margin-right: .5rem; border: solid currentColor; border-width: 2px 2px 0 0; rotate: 45deg; opacity: .4; }
+  .nav-icon { @apply size-10 shrink-0 rounded-full bg-deep p-2 text-accent; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-link[aria-current='page'] { @apply bg-accent font-semibold text-onaccent; }
+  .nav-link[aria-current='page'] .nav-icon { @apply bg-onaccent/15 text-onaccent; }
+  .menu-backdrop { position: fixed; inset: 69px 0 0; z-index: 25; background: rgb(15 12 35 / .4); }
+  .burger-close, #menu-button[aria-expanded='true'] .burger-open { display: none; }
+  #menu-button[aria-expanded='true'] .burger-close { display: inline; }
+  #menu-button[aria-expanded='true'] { @apply bg-ink/10; }
+  @screen lg {
+    .menu { position: static; margin: 0; padding: 0; max-height: none; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+    .nav-link { @apply block min-h-0 rounded-none px-1 py-2 text-base text-ink/85 decoration-accent decoration-2 underline-offset-8 hover:bg-transparent hover:underline; }
+    .nav-link::after, .nav-icon { display: none; }
+    .nav-link[aria-current='page'] { @apply bg-transparent font-normal text-ink underline; }
+    .menu-backdrop { display: none; }
+  }
 
   /* Вибір з кількох варіантів: радіокнопка схована, видно підпис */
   .choice { @apply relative; }
@@ -137,6 +154,15 @@
   /* Підкладка, на якій лежить прикраса */
   .stage { @apply bg-deep; background-image: radial-gradient(ellipse at 50% 40%, rgb(var(--tray)), transparent 70%); }
 
+  /* Покрокова інструкція: номер у кружечку, бо порядок дій важливий */
+  .steps { @apply mt-6 space-y-4; counter-reset: step; }
+  .steps li { @apply relative min-h-9 pl-12 leading-relaxed text-ink/85; counter-increment: step; }
+  .steps li::before { @apply absolute left-0 top-0 grid size-8 place-items-center rounded-full bg-accent text-sm font-semibold text-onaccent; content: counter(step); }
+  .table.size-table { min-width: 0; }
+  .table.size-table td, .table.size-table tbody th { @apply px-2 py-2 align-baseline tabular-nums sm:px-3; }
+  .size-table thead th { @apply px-2 sm:px-3; }
+  .size-table tbody tr:last-child > * { @apply border-b-0; }
+
   .spec { @apply flex items-baseline justify-between gap-4 border-b border-ink/15 py-2; }
   .spec dd { @apply text-right font-semibold tabular-nums; }
 
@@ -151,6 +177,14 @@
   .care details[open] summary::after { transform: rotate(45deg); }
   .care details p { @apply max-w-2xl pb-5 leading-relaxed text-ink/80; }
 }
+
+/* ---------- Лого: сапфір, що обертається ----------
+   Стрічка з 48 кадрів. Кругла огранка повторюється кожні 45°, тому коло замикається без стрибка */
+.logo-mark { --s: 2.75rem; position: relative; display: block; flex: none; width: var(--s); height: var(--s); transition: scale .35s cubic-bezier(.2, 1.4, .4, 1), rotate .35s ease; }
+.logo-gem { position: absolute; inset: 0; background: url('../images/logo-sapphire.webp') 0 0 / calc(var(--s) * 48) var(--s) no-repeat; filter: drop-shadow(0 3px 6px rgb(36 70 190 / .45)); animation: logo-turn 3.2s steps(48) infinite; }
+.logo-glint { position: absolute; width: 38%; height: 38%; top: 2%; right: 8%; opacity: 0; filter: drop-shadow(0 0 3px rgb(150 185 255 / .95)); animation: twinkle 3.2s ease-in-out infinite; pointer-events: none; }
+.logo:hover .logo-mark { scale: 1.18; rotate: 8deg; }
+@keyframes logo-turn { to { background-position-x: calc(var(--s) * -48); } }
 
 /* ---------- Заокруглений випадний список (Chrome та Edge; інші показують свій) ---------- */
 @supports (appearance: base-select) {
@@ -273,3 +307,29 @@ html.theme-switch::view-transition { pointer-events: none; }
 @media print {
   .reveal { opacity: 1; }
 }
+
+/* ---------- Поява мобільного меню ---------- */
+@media (max-width: 1023px) {
+  .menu:not(.hidden) { animation: menu-in .26s cubic-bezier(.2, .9, .3, 1.2); transform-origin: top right; }
+  .menu:not(.hidden) li { animation: rise .35s ease backwards; }
+  .menu:not(.hidden) li:nth-child(2) { animation-delay: .04s; }
+  .menu:not(.hidden) li:nth-child(3) { animation-delay: .08s; }
+  .menu:not(.hidden) li:nth-child(4) { animation-delay: .12s; }
+  .menu:not(.hidden) li:nth-child(5) { animation-delay: .16s; }
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(-10px) scale(.96); } }
+
+/* ---------- 3D-каблучка в конструкторі ---------- */
+.ring-stage { position: relative; margin-inline: auto; max-width: 34rem; }
+.ring-stage::after { content: ''; position: absolute; inset: auto 24% 4% 24%; height: 5%; border-radius: 50%; background: radial-gradient(closest-side, rgb(35 30 48 / .22), transparent); pointer-events: none; }
+/* pan-y: горизонтальний рух крутить каблучку, вертикальний — гортає сторінку */
+.ring-canvas { position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 10 / 9; cursor: grab; touch-action: pan-y; user-select: none; border-radius: 1rem; }
+.ring-canvas:active { cursor: grabbing; }
+.ring-zoom { min-width: 2.75rem; padding-inline: .75rem; }
+/* На широкому екрані модель підлаштовується під висоту вікна, щоб разом із ціною лишатися на виду */
+@media (min-width: 1024px) { .ring-stage { max-width: clamp(19rem, calc((100vh - 24rem) * 10 / 9), 34rem); } }
+/* Пауза в кутку моделі: дві риски або трикутник */
+.ring-spin { position: absolute; top: 0; right: 0; z-index: 10; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(var(--ink) / .15); border-radius: 50%; background: rgb(var(--tray)); }
+.ring-spin:hover { border-color: rgb(var(--accent)); }
+.ring-spin::before { content: ''; position: absolute; inset: 0; margin: auto; width: .75rem; height: .875rem; border: solid rgb(var(--ink)); border-width: 0 .25rem; }
+.ring-spin[aria-pressed='true']::before { border: 0; width: .8rem; background: rgb(var(--ink)); clip-path: polygon(12% 0, 100% 50%, 12% 100%); }

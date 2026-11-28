@@ -166,3 +166,17 @@ test('на головній є розділ і список для кожног�
     assert.ok(home.includes(`href="#coll-${type}"`), type);
   }
 });
+
+test('таблиця розмірів на сторінці збігається з калькулятором', () => {
+  const { sizeInfo, formatNumber } = require('../src/js/logic.js');
+  const page = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'src', 'pages', 'size.html'), 'utf8');
+  const rows = [...page.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)];
+  assert.equal(rows.length, 15);
+  const number = (value) => Number(value.replace(',', '.'));
+  for (const [, size, circle, us] of rows) {
+    const info = sizeInfo(number(size));
+    assert.equal(formatNumber(info.size), size);
+    assert.equal(number(circle), info.circumference, size);
+    assert.equal(number(us), info.us, size);
+  }
+});

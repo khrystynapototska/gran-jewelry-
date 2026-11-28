@@ -62,7 +62,7 @@ test('масштаб із картки та розмір каблучки', () =
   assert.equal(L.sizeInfo(NaN), null);
 });
 
-test('спосіб із ниткою переводить довжину кола в розмір', () => {
+test('спосіб зі смужкою паперу переводить довжину кола в розмір', () => {
   assert.equal(L.sizeFromCircumference(53.4).size, 17);
   assert.equal(L.sizeFromCircumference(30), null);
 });

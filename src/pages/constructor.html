@@ -1,7 +1,7 @@
-<!--{"title":"Конструктор каблучки: метал, камінь і ціна — Грань","description":"Зберіть каблучку онлайн: метал, камінь, огранка, ширина, розмір і гравіювання. Ескіз та орієнтовна ціна змінюються одразу.","nav":"constructor","scripts":["logic","draw","constructor"]}-->
+<!--{"title":"Конструктор каблучки: метал, камінь і ціна — Грань","description":"Зберіть каблучку онлайн: метал, камінь, огранка, ширина, розмір і гравіювання. 3D-модель та орієнтовна ціна змінюються одразу.","nav":"constructor","scripts":["logic","draw","gem3d","ring3d","ring-view","constructor"]}-->
     <div class="wrap pb-8 pt-12 sm:pt-16">
       <h1 class="page-title">Конструктор каблучки</h1>
-      <p class="lead">Змінюйте будь-який параметр і дивіться на ескіз. Ціна орієнтовна й демонстраційна.</p>
+      <p class="lead">Змінюйте будь-який параметр і розглядайте каблучку з усіх боків. Ціна орієнтовна й демонстраційна.</p>
     </div>
 
     <section class="wrap grid items-start gap-8 pb-20 lg:grid-cols-[1.05fr_1fr]" aria-labelledby="builder-title">
@@ -9,6 +9,22 @@
 
       <div class="lg:sticky lg:top-24">
         <div class="stage cut p-4">
+          <!-- 3D-модель рахує js/ring3d.js. Без WebGL2 на відеокарті лишається плаский ескіз нижче -->
+          <div id="ring-3d" hidden>
+            <div class="ring-stage">
+              <canvas id="ring-canvas" class="ring-canvas" width="800" height="720" tabindex="0" aria-label="Тривимірна модель каблучки. Стрілки обертають її, плюс і мінус наближають."></canvas>
+              <button id="ring-spin" class="ring-spin" type="button" aria-pressed="false" aria-label="Зупинити обертання"></button>
+              <p class="pointer-events-none absolute inset-x-0 bottom-0 z-10 text-center text-xs text-ink/65">Крутіть каблучку мишею або пальцем</p>
+            </div>
+            <div class="mt-2 flex flex-wrap justify-center gap-2" role="group" aria-label="Ракурс">
+              <button class="chip ring-view bg-tray text-sm" type="button" data-view="front" aria-pressed="false">Спереду</button>
+              <button class="chip ring-view bg-tray text-sm" type="button" data-view="side" aria-pressed="false">Збоку</button>
+              <button class="chip ring-view bg-tray text-sm" type="button" data-view="top" aria-pressed="false">Зверху</button>
+              <button class="chip ring-view bg-tray text-sm" type="button" data-view="text" aria-pressed="false">Напис</button>
+              <button class="ring-zoom chip bg-tray" type="button" data-zoom="-1" aria-label="Віддалити">−</button>
+              <button class="ring-zoom chip bg-tray" type="button" data-zoom="1" aria-label="Наблизити">+</button>
+            </div>
+          </div>
           <svg id="ring-preview" class="mx-auto w-full max-w-md" viewBox="0 0 400 360" role="img" aria-labelledby="preview-title">
             <title id="preview-title">Ескіз каблучки</title>
             <defs id="ring-defs"></defs>
@@ -17,7 +33,7 @@
             <ellipse id="ring-shadow" cx="200" cy="215" rx="91" ry="87" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2"/>
             <g id="ring-setting"></g>
           </svg>
-          <p class="mt-2 text-center text-sm text-ink/70">Напис усередині шинки:</p>
+          <p id="engraving-caption" class="mt-2 text-center text-sm text-ink/70">Напис усередині шинки:</p>
           <p id="engraving-preview" class="mt-1 min-h-9 break-words text-center font-display text-2xl text-accent">без напису</p>
         </div>
         <div class="mt-4 rounded-3xl border border-accent/40 bg-tray p-6" aria-live="polite" aria-atomic="true">
