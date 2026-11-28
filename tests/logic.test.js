@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const L = require('../src/js/logic.js');
 const D = require('../src/js/draw.js');
 const products = require('../src/static/data/products.json');
+const Gem3D = require('../src/js/gem3d.js');
 
 const ring = { ...L.DEFAULT_RING };
 
@@ -147,4 +148,47 @@ test('кожна прикраса з каталогу малюється без 
     assert.ok(svg.includes(`id="metal-${item.id}"`));
   }
   assert.throws(() => D.piece({ type: 'crown', metal: 'yellow585', uid: 'x' }), RangeError);
+});
+
+// Камінь — опуклий багатогранник: промінь із центра в будь-який бік має впертися в одну з граней
+for (const shape of ["round", "oval", "emerald"]) {
+  test(`огранка ${shape}: замкнений камінь без зайвих граней`, () => {
+    const planes = Gem3D.gemPlanes(shape);
+    assert.ok(planes.length <= Gem3D.MAX_PLANES, String(planes.length));
+    for (const [x, y, z, d] of planes) {
+      assert.ok(Math.abs(Math.hypot(x, y, z) - 1) < 1e-9, "нормаль не одинична");
+      assert.ok(d > 0, "центр каменя опинився зовні грані");
+    }
+    const used = new Set();
+    const count = 40000;
+    for (let i = 0; i < count; i += 1) {
+      const y = 1 - (2 * (i + 0.5)) / count;
+      const angle = i * Math.PI * (3 - Math.sqrt(5));
+      const ray = [Math.cos(angle) * Math.sqrt(1 - y * y), y, Math.sin(angle) * Math.sqrt(1 - y * y)];
+      let nearest = Infinity;
+      let face = -1;
+      planes.forEach(([nx, ny, nz, d], index) => {
+        const facing = nx * ray[0] + ny * ray[1] + nz * ray[2];
+        if (facing > 1e-9 && d / facing < nearest) { nearest = d / facing; face = index; }
+      });
+      assert.ok(nearest < 2, "у камені є дірка");
+      used.add(face);
+    }
+    const hidden = planes.map((_, i) => i).filter((i) => !used.has(i));
+    assert.deepEqual(hidden, [], "ці грані не виходять на поверхню");
+  });
+}
+
+test("невідома огранка відхиляється", () => {
+  assert.throws(() => Gem3D.gemPlanes("heart"), RangeError);
+});
+
+test("для кожної кнопки каменя на головній є вигляд і огранка", () => {
+  const home = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "src", "pages", "index.html"), "utf8");
+  const buttons = [...home.matchAll(/data-stone="(\w+)" data-shape="(\w+)"/g)];
+  assert.equal(buttons.length, 4);
+  for (const [, stone, shape] of buttons) {
+    assert.ok(Object.hasOwn(Gem3D.STONES, stone), stone);
+    assert.ok(Gem3D.gemPlanes(shape).length > 0, shape);
+  }
 });

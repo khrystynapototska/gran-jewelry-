@@ -152,6 +152,11 @@
 .sparkle-b { animation-delay: 1.2s; }
 .sparkle-c { animation-delay: 2.4s; }
 
+/* ---------- Камінь: м’яке світло позаду та тінь під ним ---------- */
+.gem-stage { position: relative; margin-inline: auto; width: 100%; max-width: 30rem; aspect-ratio: 1; touch-action: pan-y; user-select: none; background: radial-gradient(closest-side, rgb(var(--tray)) 20%, transparent); }
+.gem-stage::after { content: ''; position: absolute; inset: auto 22% 3% 22%; height: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgb(35 30 48 / .22), transparent); }
+.gem-stage canvas { position: relative; display: block; }
+
 /* ---------- Стрічка прикрас ---------- */
 .strip { overflow: hidden; }
 .strip-track { display: flex; width: max-content; animation: slide 60s linear infinite; }

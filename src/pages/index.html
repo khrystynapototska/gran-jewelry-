@@ -1,4 +1,4 @@
-<!--{"title":"Грань — ювелірна майстерня: каблучки під вашу руку","description":"Каблучки, сережки, підвіски та браслети. Зберіть каблучку в конструкторі, визначте розмір на екрані та дізнайтеся орієнтовну ціну.","nav":"home","scripts":["logic","draw","tray","home"]}-->
+<!--{"title":"Грань — ювелірна майстерня: каблучки під вашу руку","description":"Каблучки, сережки, підвіски та браслети. Зберіть каблучку в конструкторі, визначте розмір на екрані та дізнайтеся орієнтовну ціну.","nav":"home","scripts":["logic","tray","gem3d","home"]}-->
     <section id="hero" class="hero overflow-hidden" aria-labelledby="hero-title">
       <div class="wrap grid items-center gap-10 py-10 lg:min-h-[min(82vh,46rem)] lg:grid-cols-[1fr_1.05fr] lg:py-14">
         <div>
@@ -83,29 +83,22 @@
       </div>
     </section>
 
-    <section class="section bg-deep" aria-labelledby="gem-title">
+    <!-- Камінь рахує js/gem3d.js. Без WebGL2 на відеокарті розділ ховається (js/home.js) -->
+    <section id="gem-section" class="section bg-deep" aria-labelledby="gem-title">
       <div class="wrap grid items-center gap-10 lg:grid-cols-2">
         <div data-reveal>
           <h2 id="gem-title" class="title">Спіймайте світло</h2>
-          <p class="lead">Поведіть курсором або пальцем по каменю: грані спалахують так, ніби ви повертаєте його під лампою. Нижче можна змінити камінь.</p>
-          <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Камінь на ілюстрації">
+          <p class="lead">Ведіть по каменю курсором або пальцем, щоб нахилити його під лампами. Це 3D-модель огранки: заломлення й відбиття світла браузер прораховує наживо.</p>
+          <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Камінь у моделі">
             <button class="chip gem-stone bg-tray" type="button" data-stone="sapphire" data-shape="round" aria-pressed="true">Сапфір</button>
             <button class="chip gem-stone bg-tray" type="button" data-stone="emerald" data-shape="emerald" aria-pressed="false">Смарагд</button>
             <button class="chip gem-stone bg-tray" type="button" data-stone="ruby" data-shape="oval" aria-pressed="false">Рубін</button>
             <button class="chip gem-stone bg-tray" type="button" data-stone="diamond" data-shape="round" aria-pressed="false">Діамант</button>
           </div>
+          <button id="gem-toggle" class="text-link mt-5 min-h-11" type="button" aria-pressed="false">Зупинити обертання</button>
         </div>
-        <!-- Грані малює js/home.js. Світло йде за курсором або пальцем. -->
-        <div id="gem-stage" class="relative mx-auto aspect-square w-full max-w-[28rem] touch-pan-y select-none" data-reveal>
-          <svg class="size-full" viewBox="-130 -130 260 260" role="img" aria-labelledby="gem-view-title">
-            <title id="gem-view-title">Ограновий камінь, грані якого змінюють колір залежно від напрямку світла</title>
-            <g id="gem-view"></g>
-            <g fill="#fff" aria-hidden="true">
-              <path class="sparkle" d="M-52-66 L-50-54 L-38-52 L-50-50 L-52-38 L-54-50 L-66-52 L-54-54Z"/>
-              <path class="sparkle sparkle-b" d="M60 6 L61.5 15 L70 16.5 L61.5 18 L60 27 L58.5 18 L50 16.5 L58.5 15Z"/>
-              <path class="sparkle sparkle-c" d="M-14 58 L-12.8 65 L-6 66 L-12.8 67 L-14 74 L-15.2 67 L-22 66 L-15.2 65Z"/>
-            </g>
-          </svg>
+        <div id="gem-stage" class="gem-stage" data-reveal>
+          <canvas id="gem-canvas" class="size-full" width="600" height="600" role="img" aria-label="Тривимірний ограновий камінь, що повертається під світлом"></canvas>
         </div>
       </div>
     </section>

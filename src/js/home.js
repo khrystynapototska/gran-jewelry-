@@ -2,7 +2,6 @@
 (function () {
   'use strict';
 
-  const { gem, REST_LIGHT } = window.Draw;
   const { loadProducts, card, photo } = window.Tray;
   const { reduced, reveal } = window.Motion;
 
@@ -21,67 +20,123 @@
   hero.addEventListener('pointerleave', () => shift(0, 0));
 
   // ---------- Камінь ----------
+  const section = document.getElementById('gem-section');
   const stage = document.getElementById('gem-stage');
-  const group = document.getElementById('gem-view');
+  const canvas = document.getElementById('gem-canvas');
+  const spinButton = document.getElementById('gem-toggle');
   const buttons = [...document.querySelectorAll('.gem-stone')];
 
-  let stone = 'sapphire';
-  let shape = 'round';
-  let light = { ...REST_LIGHT };
+  let model = null;
+  let chosen = buttons[0];
+  let visible = false;
+  let spinning = true;
   let frame = 0;
-  let intro = 0;
+  let last = 0;
+  let turn = 0.2;      // власний поворот каменя
+  let push = 0;        // додатковий розгін після зміни каменя
+  let quality = 1;
+  let slowFrames = 0;
+  const aim = { x: 0, y: 0 };  // куди показує курсор, від -1 до 1
+  const pose = { x: 0, y: 0 };
 
-  function draw() {
+  const autoSpin = () => spinning && !reduced();
+
+  function paint() {
+    model.render({
+      spin: turn + pose.x * 0.7,
+      tilt: 1.02 + pose.y * 0.38,
+      roll: -pose.x * 0.16,
+      lightX: pose.x * 0.9,
+      lightY: -pose.y * 0.6,
+      quality
+    });
+  }
+
+  function tick(now) {
     frame = 0;
-    group.innerHTML = gem({ shape, stone, cx: 0, cy: 0, r: 120, light });
-  }
-  const schedule = () => { if (!frame) frame = requestAnimationFrame(draw); };
-
-  // Один прохід світла по колу
-  function sweep() {
-    cancelAnimationFrame(intro);
-    const start = performance.now();
-    const rest = Math.atan2(REST_LIGHT.y, REST_LIGHT.x);
-    const radius = Math.hypot(REST_LIGHT.x, REST_LIGHT.y);
-    function tick(now) {
-      const part = Math.min(1, Math.max(0, (now - start) / 2200));
-      const angle = rest - Math.PI * 2 * (1 - part) ** 3;
-      light = { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius };
-      draw();
-      if (part < 1) intro = requestAnimationFrame(tick);
+    if (!model || !visible) return;
+    const passed = last ? Math.min(100, now - last) : 16;
+    last = now;
+    if (autoSpin()) turn += passed * (0.00032 + push);
+    push *= 0.95 ** (passed / 16);
+    const follow = reduced() ? 1 : 1 - 0.88 ** (passed / 16);
+    pose.x += (aim.x - pose.x) * follow;
+    pose.y += (aim.y - pose.y) * follow;
+    paint();
+    // Якщо відеокарта не встигає, камінь малюється трохи менш чітко
+    slowFrames = passed > 40 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+    if (slowFrames > 20 && quality > 0.5) {
+      quality -= 0.25;
+      slowFrames = 0;
     }
-    intro = requestAnimationFrame(tick);
+    // Коли камінь стоїть і дійшов до курсора, кадри більше не рахуються
+    if (autoSpin() || Math.abs(aim.x - pose.x) + Math.abs(aim.y - pose.y) > 0.002) frame = requestAnimationFrame(tick);
+    else last = 0;
+  }
+  const wake = () => { if (!frame && model && visible) frame = requestAnimationFrame(tick); };
+
+  const showStone = () => model.setStone(chosen.dataset.stone, chosen.dataset.shape);
+
+  function start() {
+    model = window.Gem3D.create(canvas);
+    if (!model) {
+      section.hidden = true;
+      return false;
+    }
+    showStone();
+    return true;
   }
 
-  function follow(event) {
-    cancelAnimationFrame(intro);
+  function point(event) {
     const box = stage.getBoundingClientRect();
-    light = {
-      x: ((event.clientX - box.left) / box.width) * 2.4 - 1.2,
-      y: ((event.clientY - box.top) / box.height) * 2.4 - 1.2
-    };
-    schedule();
+    const clamp = (value) => Math.max(-1, Math.min(1, value));
+    aim.x = clamp(((event.clientX - box.left) / box.width) * 2 - 1);
+    aim.y = clamp(((event.clientY - box.top) / box.height) * 2 - 1);
+    wake();
   }
-  stage.addEventListener('pointermove', follow);
-  stage.addEventListener('pointerdown', follow);
+  stage.addEventListener('pointermove', point);
+  stage.addEventListener('pointerdown', point);
+  stage.addEventListener('pointerleave', () => {
+    aim.x = 0;
+    aim.y = 0;
+    wake();
+  });
 
   buttons.forEach((button) => button.addEventListener('click', () => {
-    stone = button.dataset.stone;
-    shape = button.dataset.shape;
+    chosen = button;
     buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-    if (reduced()) schedule();
-    else sweep();
+    if (!model) return;
+    showStone();
+    push = 0.006;
+    paint();
+    wake();
   }));
 
-  draw();
-  // Прохід світла починається тоді, коли камінь з'являється на екрані
-  if (!reduced() && 'IntersectionObserver' in window) {
-    new IntersectionObserver((entries, observer) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      sweep();
-    }, { threshold: 0.4 }).observe(stage);
-  }
+  spinButton.addEventListener('click', () => {
+    spinning = !spinning;
+    spinButton.setAttribute('aria-pressed', String(!spinning));
+    spinButton.textContent = spinning ? 'Зупинити обертання' : 'Запустити обертання';
+    wake();
+  });
+  spinButton.hidden = reduced(); // за «меншого руху» камінь і так не крутиться
+
+  canvas.addEventListener('webglcontextlost', (event) => event.preventDefault());
+  canvas.addEventListener('webglcontextrestored', () => {
+    if (start()) wake();
+  });
+
+  // Модель створюється, коли розділ наближається, і малюється лише поки його видно
+  new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
+    if (!visible) {
+      last = 0;
+      return;
+    }
+    if (!model && !start()) return;
+    paint();
+    wake();
+  }, { rootMargin: '200px 0px' }).observe(section);
+  window.addEventListener('resize', () => { if (model && visible) paint(); });
 
   // ---------- Стрічка прикрас ----------
   const strip = document.getElementById('strip');
