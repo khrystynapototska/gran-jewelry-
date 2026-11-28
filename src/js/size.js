@@ -1,8 +1,8 @@
-/* Визначення розміру каблучки: калібрування карткою та спосіб зі смужкою паперу. */
+/* Сторінка «Розмір»: калібрування карткою, смужка паперу та довжина браслета. */
 (function () {
   'use strict';
 
-  const { pxPerMm, sizeInfo, sizeFromCircumference, formatNumber, CARD_SHORT_MM, CARD_LONG_MM } = window.Logic;
+  const { pxPerMm, sizeInfo, sizeFromCircumference, braceletLength, formatNumber, CARD_SHORT_MM, CARD_LONG_MM } = window.Logic;
   const byId = (id) => document.getElementById(id);
 
   const cardWidth = byId('card-width');
@@ -82,6 +82,28 @@
       ? `Орієнтовний розмір: ${formatNumber(info.size)}.`
       : 'Введіть довжину від 44 до 72 мм.';
   });
+
+  // ---------- Довжина браслета ----------
+  const wrist = byId('wrist-size');
+  function showBracelet() {
+    const fit = document.querySelector('input[name="fit"]:checked').value;
+    const found = wrist.value ? braceletLength(Number(wrist.value), fit) : null;
+    const builder = byId('wrist-to-builder');
+    const address = 'constructor.html?type=bracelet';
+    builder.setAttribute('href', address);
+    if (!found) {
+      byId('wrist-result').textContent = 'Введіть обхват від 12 до 21 см.';
+      return;
+    }
+    const length = `${formatNumber(found.length)} см`;
+    byId('wrist-result').textContent = found.available
+      ? `Орієнтовна довжина браслета: ${length}.`
+      : `Орієнтовна довжина браслета: ${length}. У конструкторі є 15–22 см, тож обговоріть її з майстром.`;
+    if (found.available) builder.setAttribute('href', `${address}&length=${found.length}`);
+  }
+  wrist.addEventListener('input', showBracelet);
+  document.querySelectorAll('input[name="fit"]').forEach((input) => input.addEventListener('input', showBracelet));
+  showBracelet();
 
   try {
     const saved = Number(localStorage.getItem(KEY));

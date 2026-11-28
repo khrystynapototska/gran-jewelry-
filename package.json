@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build.js",
     "dev": "node scripts/build.js && node scripts/serve.js",
-    "test": "node scripts/build.js && node --test tests/logic.test.js tests/pages.test.js tests/ring3d.test.js",
+    "test": "node scripts/build.js && node --test tests/logic.test.js tests/pages.test.js tests/ring3d.test.js tests/jewels3d.test.js",
     "lint:html": "html-validate \"dist/*.html\""
   },
   "devDependencies": {

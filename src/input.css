@@ -319,7 +319,19 @@ html.theme-switch::view-transition { pointer-events: none; }
 }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-10px) scale(.96); } }
 
-/* ---------- 3D-каблучка в конструкторі ---------- */
+/* ---------- Вибір виду прикраси в конструкторі ---------- */
+.type-card { display: block; cursor: pointer; }
+.type-card > span { display: flex; align-items: center; gap: .75rem; height: 100%; padding: .5rem 1rem .5rem .5rem; border: 1px solid rgb(var(--ink) / .12); border-radius: 999px; background: rgb(var(--tray)); font-size: 1.0625rem; font-weight: 600; box-shadow: 0 10px 24px -18px rgb(10 8 30 / .5); transition: border-color .2s, background-color .2s, color .2s, transform .2s; }
+.type-card img { width: 3.5rem; height: 3.5rem; flex: none; border-radius: 50%; object-fit: cover; }
+.type-card:hover > span { border-color: rgb(var(--accent)); transform: translateY(-2px); }
+.type-card > input:checked + span { border-color: rgb(var(--accent)); background: rgb(var(--accent)); color: rgb(var(--on-accent)); }
+.type-card > input:focus-visible + span { outline: 3px solid rgb(var(--accent)); outline-offset: 3px; }
+@media (max-width: 400px) {
+  .type-card > span { gap: .5rem; padding-right: .5rem; font-size: .9375rem; }
+  .type-card img { width: 2.75rem; height: 2.75rem; }
+}
+
+/* ---------- 3D-модель у конструкторі ---------- */
 .ring-stage { position: relative; margin-inline: auto; max-width: 34rem; }
 .ring-stage::after { content: ''; position: absolute; inset: auto 24% 4% 24%; height: 5%; border-radius: 50%; background: radial-gradient(closest-side, rgb(35 30 48 / .22), transparent); pointer-events: none; }
 /* pan-y: горизонтальний рух крутить каблучку, вертикальний — гортає сторінку */

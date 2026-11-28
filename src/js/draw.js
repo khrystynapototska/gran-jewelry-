@@ -14,7 +14,13 @@
     yellow750: ['#7D530A', '#EDBC42', '#FFE89A', '#B5811A'],
     white585: ['#737B83', '#D9DFE4', '#FFFFFF', '#9BA4AD'],
     rose585: ['#7E4839', '#DF9F89', '#FFDDCF', '#AF6B58'],
-    silver925: ['#5F676E', '#BFC6CB', '#F4F7F8', '#868E95']
+    silver925: ['#5F676E', '#BFC6CB', '#F4F7F8', '#868E95'],
+    yellow375: ['#6E5A2A', '#D6BD7E', '#F8ECC4', '#9E8647'],
+    white750: ['#767E86', '#DDE2E6', '#FFFFFF', '#A0A9B1'],
+    rose750: ['#824331', '#E29880', '#FFD6C6', '#B26650'],
+    platinum950: ['#6A7078', '#CDD2D8', '#F7F9FB', '#949BA3'],
+    silverGilt: ['#74561A', '#E3BF67', '#FFF0BC', '#AD8734'],
+    silverBlack: ['#1F2226', '#585E66', '#A9B0B8', '#34383E']
   };
 
   const round = (value) => Math.round(value * 100) / 100;

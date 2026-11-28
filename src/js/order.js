@@ -85,9 +85,9 @@
       img.alt = prefill.product.name;
       img.src = `images/products/${encodeURIComponent(prefill.product.id)}-small.webp`;
       art.replaceChildren(img);
-    } else if (prefill.ring && Object.hasOwn(METALS, prefill.ring.metal)) {
-      // Для власної каблучки фото немає: показуємо ескіз
-      art.innerHTML = window.Draw.piece({ ...prefill.ring, type: 'ring', uid: 'choice' });
+    } else if (prefill.design && Object.hasOwn(METALS, prefill.design.metal)) {
+      // Для власного виробу фото немає: показуємо ескіз
+      art.innerHTML = window.Draw.piece({ ...prefill.design, uid: 'choice' });
     }
   }
 

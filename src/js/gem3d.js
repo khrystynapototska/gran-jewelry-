@@ -5,9 +5,9 @@
  * всередині й виходить назовні, де бачить «студію» з джерелами світла.
  */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(root);
-  else root.Gem3D = factory(root);
-})(this, function (root) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(root, require('./logic.js'));
+  else root.Gem3D = factory(root, root.Logic);
+})(this, function (root, Logic) {
   'use strict';
 
   const MAX_PLANES = 80;
@@ -52,11 +52,8 @@
     });
   }
 
-  // Смарагдова огранка: прямокутник зі зрізаними кутами та грані сходинками
-  function stepCut() {
-    const halfWidth = 0.74;
-    const halfLength = 1;
-    const corner = 0.3;
+  // Смарагдова огранка (і квадратний ашер): прямокутник зі зрізаними кутами та грані сходинками
+  function stepCut(halfWidth = 0.74, halfLength = 1, corner = 0.3) {
     const girdle = 0.03;
     // [відступ від краю, висота] для кожної сходинки
     const crown = [[0, girdle], [0.07, 0.13], [0.17, 0.22], [0.31, 0.28]];
@@ -83,10 +80,93 @@
     return planes;
   }
 
-  const CUTS = { round: brilliant, oval, emerald: stepCut };
+  // ---------- Вершини багатогранника ----------
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const times = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const unit = (a) => times(a, 1 / (Math.hypot(...a) || 1));
+
+  // Вершини опуклого багатогранника — точки перетину трьох площин, що не виходять за інші.
+  // Повертає по багатокутнику на кожну площину або null, якщо вона не виходить на поверхню
+  function planeFaces(planes) {
+    const points = [];
+    for (let a = 0; a < planes.length; a += 1) {
+      for (let b = a + 1; b < planes.length; b += 1) {
+        const ab = cross(planes[a], planes[b]);
+        if (dot(ab, ab) < 1e-10) continue;
+        for (let c = b + 1; c < planes.length; c += 1) {
+          const det = dot(ab, planes[c]);
+          if (Math.abs(det) < 1e-7) continue;
+          const point = times(add(add(
+            times(cross(planes[b], planes[c]), planes[a][3]),
+            times(cross(planes[c], planes[a]), planes[b][3])),
+          times(ab, planes[c][3])), 1 / det);
+          if (planes.some((p) => dot(p, point) > p[3] + 1e-6)) continue;
+          if (!points.some((other) => Math.hypot(...sub(other, point)) < 2e-4)) points.push(point);
+        }
+      }
+    }
+    return planes.map((plane) => {
+      const normal = [plane[0], plane[1], plane[2]];
+      const own = points.filter((point) => Math.abs(dot(plane, point) - plane[3]) < 3e-4);
+      if (own.length < 3) return null;
+      const center = times(own.reduce(add, [0, 0, 0]), 1 / own.length);
+      const right = unit(sub(own[0], center));
+      const up = cross(normal, right);
+      const angle = (point) => Math.atan2(dot(sub(point, center), up), dot(sub(point, center), right));
+      return { normal, points: own.sort((p, q) => angle(p) - angle(q)) };
+    });
+  }
+  const gemPolygons = (planes) => planeFaces(planes).filter(Boolean);
+
+  const area = ({ points }) => points.slice(1, -1).reduce((sum, point, i) =>
+    sum + Math.hypot(...cross(sub(point, points[0]), sub(points[i + 2], points[0]))) / 2, 0);
+
+  // Огранка за контуром: поясок, два яруси корони й павільйону вздовж кожної сторони
+  function outlineCut(shape) {
+    const outline = Logic.cutOutline(shape);
+    // [відступ від краю, висота]
+    const crown = [[0, 0.03], [0.14, 0.15], [0.31, 0.235]];
+    const pavilion = [[0, -0.03], [0.13, -0.165], [0.3, -0.33]];
+    const planes = [[0, 1, 0, crown[2][1]]];
+    outline.forEach(([x0, z0], i) => {
+      const [x1, z1] = outline[(i + 1) % outline.length];
+      const length = Math.hypot(x1 - x0, z1 - z0);
+      const [nx, nz] = [(z1 - z0) / length, -(x1 - x0) / length];
+      const reach = nx * x0 + nz * z0;
+      const azimuth = Math.atan2(nz, nx) / RAD;
+      planes.push([nx, 0, nz, reach]);
+      for (const [profile, down] of [[crown, false], [pavilion, true]]) {
+        for (let tier = 0; tier < 2; tier += 1) {
+          const [inset, height] = profile[tier];
+          const [nextInset, nextHeight] = profile[tier + 1];
+          const tilt = Math.atan(Math.abs(nextHeight - height) / (nextInset - inset)) / RAD;
+          planes.push(plane(azimuth, tilt, reach - inset, height, down));
+        }
+      }
+    });
+    // Біля гострих кутів частина граней ховається за сусідніми: такі не потрібні
+    const faces = planeFaces(planes);
+    return planes.filter((_, i) => faces[i] && area(faces[i]) > 0.002);
+  }
+
+  const CUTS = {
+    round: brilliant,
+    oval,
+    emerald: () => stepCut(),
+    asscher: () => stepCut(0.9, 0.9, 0.34),
+    cushion: () => outlineCut('cushion'),
+    princess: () => outlineCut('princess'),
+    pear: () => outlineCut('pear'),
+    marquise: () => outlineCut('marquise')
+  };
+  const cache = new Map();
   function gemPlanes(shape) {
     if (!Object.hasOwn(CUTS, shape)) throw new RangeError('Невідома огранка');
-    return CUTS[shape]();
+    if (!cache.has(shape)) cache.set(shape, CUTS[shape]());
+    return cache.get(shape);
   }
 
   // ---------- Камені ----------
@@ -97,11 +177,20 @@
     ruby: { tint: [0.93, 0.14, 0.28], ior: 1.77, fire: 0.018, depth: 0.7 },
     diamond: { tint: [0.965, 0.982, 1.0], ior: 2.42, fire: 0.06, depth: 0.35 },
     zirconia: { tint: [0.93, 0.965, 0.985], ior: 2.16, fire: 0.045, depth: 0.4 },
-    amethyst: { tint: [0.66, 0.38, 0.9], ior: 1.55, fire: 0.013, depth: 0.7 }
+    amethyst: { tint: [0.66, 0.38, 0.9], ior: 1.55, fire: 0.013, depth: 0.7 },
+    citrine: { tint: [0.98, 0.72, 0.18], ior: 1.55, fire: 0.013, depth: 0.62 },
+    garnet: { tint: [0.7, 0.1, 0.17], ior: 1.79, fire: 0.02, depth: 0.86 },
+    peridot: { tint: [0.65, 0.88, 0.22], ior: 1.67, fire: 0.018, depth: 0.6 },
+    topaz: { tint: [0.2, 0.7, 0.95], ior: 1.62, fire: 0.014, depth: 0.62 },
+    aquamarine: { tint: [0.62, 0.9, 0.93], ior: 1.58, fire: 0.013, depth: 0.6 },
+    morganite: { tint: [0.98, 0.7, 0.66], ior: 1.58, fire: 0.013, depth: 0.55 },
+    tanzanite: { tint: [0.42, 0.34, 0.9], ior: 1.69, fire: 0.019, depth: 0.74 },
+    spinel: { tint: [0.1, 0.095, 0.12], ior: 1.72, fire: 0.01, depth: 0.95 }
   };
 
   // Спільне для каменя на головній і 3D-каблучки (ring3d.js): джерела світла
   const STUDIO_GLSL = `uniform mat3 lamps;     // поворот джерел світла
+float banding = 1.0;    // сила темних смуг тла
 float panel(vec3 d, vec3 center, float inner, float outer) {
   return smoothstep(outer, inner, 1.0 - dot(d, normalize(center)));
 }
@@ -110,7 +199,7 @@ float panel(vec3 d, vec3 center, float inner, float outer) {
 vec3 studio(vec3 world) {
   vec3 d = lamps * world;
   vec3 light = mix(vec3(0.17, 0.18, 0.26), vec3(0.98, 0.99, 1.05), smoothstep(-0.55, 0.85, d.y));
-  light *= 0.66 + 0.46 * smoothstep(-0.25, 0.35, sin(atan(d.z, d.x) * 7.0 + d.y * 3.0));
+  light *= mix(0.89, 0.66 + 0.46 * smoothstep(-0.25, 0.35, sin(atan(d.z, d.x) * 7.0 + d.y * 3.0)), banding);
   light += vec3(3.6, 3.5, 3.3) * panel(d, vec3(-0.55, 0.65, 0.52), 0.025, 0.075);
   light += vec3(2.4, 2.5, 2.9) * panel(d, vec3(0.72, 0.28, 0.40), 0.012, 0.045);
   light += vec3(2.8, 2.6, 2.4) * panel(d, vec3(0.10, 0.92, -0.38), 0.018, 0.055);
@@ -310,5 +399,5 @@ void main() {
     return { setStone, render };
   }
 
-  return { gemPlanes, create, rotation, STONES, MAX_PLANES, STUDIO_GLSL, OPTICS_GLSL };
+  return { gemPlanes, gemPolygons, create, rotation, STONES, MAX_PLANES, STUDIO_GLSL, OPTICS_GLSL };
 });

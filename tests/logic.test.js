@@ -44,7 +44,7 @@ test('гравіювання очищується та обрізається д
 });
 
 test('параметри каблучки переживають перенесення через адресу', () => {
-  const chosen = { metal: 'rose585', stone: 'ruby', shape: 'oval', width: 2.5, size: 16.5, engraving: 'М+О' };
+  const chosen = { ...L.DEFAULT_RING, metal: 'rose585', stone: 'ruby', shape: 'oval', width: 2.5, size: 16.5, engraving: 'М+О', mount: 'halo', finish: 'satin', profile: 'knife' };
   assert.deepEqual(L.ringFromQuery(`?${L.ringToQuery(chosen)}`), chosen);
 });
 
@@ -65,6 +65,16 @@ test('масштаб із картки та розмір каблучки', () =
 test('спосіб зі смужкою паперу переводить довжину кола в розмір', () => {
   assert.equal(L.sizeFromCircumference(53.4).size, 17);
   assert.equal(L.sizeFromCircumference(30), null);
+});
+
+test('довжина браслета — обхват зап’ястка плюс запас, з округленням угору', () => {
+  assert.deepEqual(L.braceletLength(16, 'comfort'), { length: 18, available: true });
+  assert.equal(L.braceletLength(16, 'snug').length, 17);
+  assert.equal(L.braceletLength(16, 'loose').length, 19);
+  assert.equal(L.braceletLength(16.2).length, 18.5);
+  assert.equal(L.braceletLength(16.5).length, 18.5);
+  assert.equal(L.braceletLength(20.8, 'loose').available, false);
+  for (const wrong of [[11], [22], [NaN], [16, 'tight'], [16, 'toString']]) assert.equal(L.braceletLength(...wrong), null);
 });
 
 test('каталог фільтрується й сортується, не змінюючи вихідний список', () => {
@@ -151,7 +161,7 @@ test('кожна прикраса з каталогу малюється без 
 });
 
 // Камінь — опуклий багатогранник: промінь із центра в будь-який бік має впертися в одну з граней
-for (const shape of ["round", "oval", "emerald"]) {
+for (const shape of Object.keys(L.SHAPES)) {
   test(`огранка ${shape}: замкнений камінь без зайвих граней`, () => {
     const planes = Gem3D.gemPlanes(shape);
     assert.ok(planes.length <= Gem3D.MAX_PLANES, String(planes.length));
@@ -191,4 +201,82 @@ test("для кожної кнопки каменя на головній є в�
     assert.ok(Object.hasOwn(Gem3D.STONES, stone), stone);
     assert.ok(Gem3D.gemPlanes(shape).length > 0, shape);
   }
+});
+
+test('кожен вид прикраси має ціну, а пара сережок — два камені', () => {
+  for (const design of Object.values(L.DESIGNS)) {
+    const price = L.priceDesign(design);
+    assert.equal(price.total % 10, 0, design.type);
+    assert.ok(price.weight > 0 && price.total > price.work, design.type);
+    assert.ok(L.priceDesign({ ...design, metal: 'silver925' }).total < price.total, design.type);
+  }
+  assert.equal(L.priceDesign(L.DESIGNS.earrings).stoneCost, L.STONES.sapphire.price * 2);
+  assert.equal(L.priceDesign(L.DESIGNS.ring).total, L.priceRing(L.DEFAULT_RING).total);
+});
+
+test('некоректні параметри інших прикрас відхиляються', () => {
+  const { earrings, pendant, bracelet } = L.DESIGNS;
+  for (const wrong of [{ type: 'crown' }, { ...earrings, style: 'clip' }, { ...pendant, chain: 43 },
+    { ...bracelet, length: 30 }, { ...bracelet, width: 9 }, { ...pendant, metal: 'toString' }]) {
+    assert.throws(() => L.priceDesign(wrong), RangeError, JSON.stringify(wrong));
+  }
+});
+
+test('напис у підвіски й браслета можливий лише без каменя', () => {
+  for (const type of ['pendant', 'bracelet']) {
+    const withStone = { ...L.DESIGNS[type], engraving: 'Мама' };
+    assert.equal(L.priceDesign(withStone).engravingCost, 0, type);
+    assert.doesNotMatch(L.describeDesign(withStone), /Мама/);
+    assert.doesNotMatch(L.designToQuery(withStone), /engraving/);
+    const plain = { ...withStone, stone: 'none' };
+    assert.equal(L.priceDesign(plain).engravingCost, 400, type);
+    assert.match(L.describeDesign(plain), /гравіювання «Мама»/);
+  }
+  assert.equal(L.canEngrave(L.DESIGNS.earrings), false);
+});
+
+test('будь-який виріб переживає перенесення через адресу та потрапляє в замовлення', () => {
+  const { ring: baseRing, earrings, pendant, bracelet } = L.DESIGNS;
+  const chosen = [
+    { ...baseRing, metal: 'rose585', stone: 'ruby', shape: 'oval', width: 2.5, size: 16.5, engraving: 'М+О', mount: 'bezel' },
+    { ...earrings, metal: 'white585', stone: 'emerald', shape: 'emerald', style: 'english', mount: 'halo', finish: 'hammered' },
+    { ...pendant, metal: 'silver925', stone: 'none', medal: 'heart', link: 'rope', chain: 60, engraving: 'Дім' },
+    { ...bracelet, metal: 'platinum950', stone: 'none', link: 'figaro', clasp: 'toggle', width: 4.5, length: 15.5, engraving: 'Разом' }
+  ];
+  for (const design of chosen) {
+    const query = `?${L.designToQuery(design)}`;
+    assert.deepEqual(L.designFromQuery(query), design);
+    assert.ok(L.orderPrefill(query).comment.startsWith(L.describeDesign(design)), design.type);
+  }
+  assert.deepEqual(L.designFromQuery('?type=<script>&metal=hack'), { type: 'ring', ...L.DEFAULT_RING });
+  assert.deepEqual(L.designFromQuery('?type=bracelet&length=99&width=x&style=drop'), L.DESIGNS.bracelet);
+});
+
+test('кожен варіант оздоблення має назву, ціну й впливає на суму', () => {
+  for (const design of Object.values(L.DESIGNS)) {
+    for (const key of Object.keys(design).filter((name) => L.OPTIONS[name])) {
+      const base = L.priceDesign({ ...design, stone: key === 'medal' ? 'none' : design.stone });
+      for (const [value, [name, extra]] of Object.entries(L.OPTIONS[key])) {
+        assert.ok(name && extra >= 0, key);
+        const price = L.priceDesign({ ...design, stone: key === 'medal' ? 'none' : design.stone, [key]: value });
+        assert.ok(price.extrasCost >= base.extrasCost, `${design.type} ${key} ${value}`);
+        assert.equal(price.extrasCost - base.extrasCost, extra * (key === 'mount' && design.type === 'earrings' ? 2 : 1));
+      }
+      assert.throws(() => L.priceDesign({ ...design, [key]: 'toString' }), RangeError, key);
+    }
+  }
+});
+
+test('оправа без каменя не оплачується й не потрапляє в адресу', () => {
+  const plain = { ...L.DESIGNS.ring, stone: 'none', mount: 'halo' };
+  assert.equal(L.priceDesign(plain).extrasCost, 0);
+  assert.doesNotMatch(L.designToQuery(plain), /mount/);
+  assert.doesNotMatch(L.describeDesign(plain), /ореол/i);
+  assert.match(L.describeDesign({ ...plain, stone: 'ruby' }), /оправа: ореол із камінців/);
+});
+
+test('кожен камінь і метал мають колір для ескізу та вигляд у 3D', () => {
+  const Ring3D = require('../src/js/ring3d.js');
+  for (const key of Object.keys(L.METALS)) assert.ok(D.METAL_COLORS[key] && Ring3D.METAL_TONES[key], key);
+  for (const [key, stone] of Object.entries(L.STONES)) if (key !== 'none') assert.ok(stone.color && Gem3D.STONES[key], key);
 });

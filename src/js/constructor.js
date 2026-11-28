@@ -1,35 +1,42 @@
-/* Конструктор каблучки. Ціна — у logic.js, 3D-модель — у ring3d.js, запасний ескіз — у draw.js. */
+/* Конструктор прикрас. Ціна — у logic.js, 3D — у jewels3d.js і ring3d.js, запасний ескіз — у draw.js. */
 (function () {
   'use strict';
 
-  const { priceRing, ringFromQuery, ringToQuery, describeRing, cleanEngraving, formatMoney, formatNumber } = window.Logic;
-  const { gem, gradient, METAL_COLORS } = window.Draw;
+  const {
+    DESIGNS, priceDesign, designFromQuery, designToQuery, describeDesign, canEngrave,
+    cleanEngraving, formatMoney, formatNumber
+  } = window.Logic;
+  const { gem, gradient, piece, METAL_COLORS } = window.Draw;
 
   const form = document.getElementById('builder');
   const byId = (id) => document.getElementById(id);
   const band = byId('ring-band');
   const setting = byId('ring-setting');
+  const engraving = form.elements.engraving;
+  const NUMBERS = ['width', 'size', 'length', 'chain'];
+  const FIELDS = ['type', ...new Set(Object.values(DESIGNS).flatMap((design) => Object.keys(design)))].filter((key, i, list) => list.indexOf(key) === i);
+  // Назву length у формі зайнято: form.elements.length — це кількість полів
+  const field = (key) => form.elements[key === 'length' ? 'wrist' : key];
   let drawnSetting = '';
 
   // Градієнт створюється один раз, далі змінюються лише кольори: так перехід плавний
   byId('ring-defs').innerHTML = gradient('metal-builder', 'yellow585');
   const stops = [...byId('ring-defs').querySelectorAll('stop')];
 
-  function readRing() {
-    const data = new FormData(form);
-    return {
-      metal: data.get('metal'),
-      stone: form.elements.stone.value,
-      shape: form.querySelector('input[name="shape"]:checked').value,
-      width: Number(data.get('width')),
-      size: Number(data.get('size')),
-      engraving: cleanEngraving(data.get('engraving'))
-    };
+  // Береться тільки те, що стосується вибраного виду
+  function readDesign() {
+    const type = form.elements.type.value;
+    return Object.fromEntries(Object.keys(DESIGNS[type]).map((key) => {
+      if (key === 'type') return [key, type];
+      const { value } = field(key);
+      if (key === 'engraving') return [key, cleanEngraving(value)];
+      return [key, NUMBERS.includes(key) ? Number(value) : value];
+    }));
   }
 
-  function writeRing(ring) {
-    ['metal', 'stone', 'shape', 'width', 'size', 'engraving'].forEach((key) => {
-      form.elements[key].value = ring[key];
+  function writeDesign(design) {
+    FIELDS.filter((key) => key in design).forEach((key) => {
+      field(key).value = design[key];
     });
   }
 
@@ -65,32 +72,76 @@
       setting.classList.add('gem-enter');
     }
     drawnSetting = key;
-    byId('preview-title').textContent = `Ескіз. ${describeRing(ring)}`;
+    byId('preview-title').textContent = `Ескіз. ${describeDesign(ring)}`;
   }
 
   // 3D-модель; якщо браузер її не покаже, лишається ескіз
   const model = window.RingView.mount();
   if (model) {
-    byId('ring-preview').setAttribute('hidden', '');
-    // Напис видно на самій каблучці; текст під нею лишається тільки для читачів екрана
+    // Напис видно на самій моделі; текст під нею лишається тільки для читачів екрана
     byId('engraving-caption').classList.add('sr-only');
     byId('engraving-preview').classList.add('sr-only');
   }
 
+  // Плаский ескіз: для каблучки окремий і детальніший, для решти — з draw.js
+  function showSketch(design) {
+    const isRing = design.type === 'ring';
+    byId('ring-preview').toggleAttribute('hidden', Boolean(model) || !isRing);
+    byId('piece-preview').hidden = Boolean(model) || isRing;
+    if (isRing) drawRing(design);
+    else if (!model) byId('piece-preview').innerHTML = piece({ ...design, uid: 'builder' });
+  }
+
   // Коли людина пише гравіювання, камера сама повертається до напису
-  form.elements.engraving.addEventListener('focus', () => model?.view('text'));
+  engraving.addEventListener('focus', () => model?.view('text'));
+
+  const CAPTIONS = { ring: 'Напис усередині шинки:', pendant: 'Напис на медальйоні:', bracelet: 'Напис на пластинці:' };
+  const HINT = byId('engraving-hint').textContent;
+  const STYLE_HINTS = {
+    stud: 'Камінь прямо на мочці, ззаду застібка-«метелик».',
+    screw: 'Гайка накручується на різьбу: пусети складніше загубити.',
+    drop: 'Відкрита дужка: надягається найшвидше, але замка не має.',
+    english: 'Дужка замикається важелем: надійно для висячих сережок.',
+    hoop: 'Кільце із замком, камінь підвішений знизу.',
+    thread: 'Тонкий ланцюжок проходить крізь прокол і звисає з обох боків.'
+  };
+
+  // Видно лише налаштування вибраного виду; data-when — залежність від наявності каменя
+  function showFields(design) {
+    const plain = design.stone === 'none';
+    document.querySelectorAll('[data-for], [data-when]').forEach((node) => {
+      const { for: types, when } = node.dataset;
+      node.hidden = (Boolean(types) && !types.split(' ').includes(design.type))
+        || (when === 'stone' && plain) || (when === 'plain' && !plain);
+    });
+    byId('style-hint').textContent = STYLE_HINTS[form.elements.style.value];
+    const reach = { 40: 'біля основи шиї', 45: 'на ключицях', 50: 'трохи нижче ключиць', 55: 'на верхній частині грудей', 60: 'посередині грудей' };
+    byId('chain-hint').textContent = `Орієнтовно сідає ${reach[form.elements.chain.value]}.`;
+    byId('width-label').textContent = design.type === 'bracelet' ? 'Ширина ланцюжка' : 'Ширина шинки';
+    byId('stone-label').textContent = design.type === 'earrings' ? 'Два камені' : 'Камінь';
+    byId('shape-field').disabled = design.stone === 'none';
+    byId('shape-field').classList.toggle('opacity-50', design.stone === 'none');
+
+    const engravable = canEngrave(design);
+    engraving.disabled = !engravable;
+    byId('engraving-hint').textContent = engravable
+      ? HINT
+      : `Напис гравіюють на ${design.type === 'pendant' ? 'медальйоні' : 'пластинці'}: виберіть «Без каменя».`;
+    for (const id of ['engraving-caption', 'engraving-preview']) byId(id).hidden = !engravable;
+    byId('engraving-caption').textContent = CAPTIONS[design.type] || '';
+  }
 
   function update() {
-    const ring = readRing();
-    const price = priceRing(ring);
-    drawRing(ring);
-    model?.show(ring);
+    const design = readDesign();
+    const price = priceDesign(design);
+    showFields(design);
+    showSketch(design);
+    model?.show(design);
 
-    byId('width-out').textContent = `${formatNumber(ring.width)} мм`;
-    byId('size-out').textContent = formatNumber(ring.size);
-    byId('engraving-preview').textContent = ring.engraving.trim() || 'без напису';
-    byId('shape-field').disabled = ring.stone === 'none';
-    byId('shape-field').classList.toggle('opacity-50', ring.stone === 'none');
+    byId('width-out').textContent = `${formatNumber(Number(form.elements.width.value))} мм`;
+    byId('length-out').textContent = `${formatNumber(Number(field('length').value))} см`;
+    byId('size-out').textContent = formatNumber(Number(form.elements.size.value));
+    byId('engraving-preview').textContent = design.engraving?.trim() || 'без напису';
 
     window.Motion.countTo(byId('price-total'), price.total, formatMoney);
     byId('price-spoken').textContent = formatMoney(price.total); // читач екрана чує лише кінцеву суму
@@ -98,10 +149,11 @@
     byId('weight').textContent = formatNumber(price.weight);
     byId('cost-metal').textContent = formatMoney(price.metalCost);
     byId('cost-stone').textContent = formatMoney(price.stoneCost);
+    byId('cost-extras').textContent = formatMoney(price.extrasCost);
     byId('cost-work').textContent = formatMoney(price.work);
     byId('cost-engraving').textContent = formatMoney(price.engravingCost);
 
-    byId('to-order').href = `order.html?${ringToQuery(ring)}`;
+    byId('to-order').href = `order.html?${designToQuery(design)}`;
     byId('copy-status').textContent = '';
   }
 
@@ -112,19 +164,25 @@
     }
     update();
   });
+  // Вибір виду стоїть над формою (атрибут form), тому його подія сюди не спливає
+  document.querySelectorAll('input[name="type"]').forEach((input) => input.addEventListener('input', () => {
+    update();
+    // Вид лишається в адресі: оновлення сторінки не повертає до каблучки
+    window.history.replaceState(null, '', `?${designToQuery(readDesign())}`);
+  }));
   form.addEventListener('submit', (event) => event.preventDefault());
 
   byId('copy-link').addEventListener('click', async () => {
     const url = new URL(window.location.href);
-    url.search = ringToQuery(readRing());
+    url.search = designToQuery(readDesign());
     try {
       await navigator.clipboard.writeText(url.href);
-      byId('copy-status').textContent = 'Посилання скопійовано. Воно відкриє каблучку з цими параметрами.';
+      byId('copy-status').textContent = 'Посилання скопійовано. Воно відкриє прикрасу з цими параметрами.';
     } catch {
       byId('copy-status').textContent = `Браузер не дозволив копіювання. Скопіюйте вручну: ${url.href}`;
     }
   });
 
-  writeRing(ringFromQuery(window.location.search));
+  writeDesign(designFromQuery(window.location.search));
   update();
 })();

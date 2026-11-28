@@ -1,7 +1,16 @@
-<!--{"title":"Конструктор каблучки: метал, камінь і ціна — Грань","description":"Зберіть каблучку онлайн: метал, камінь, огранка, ширина, розмір і гравіювання. 3D-модель та орієнтовна ціна змінюються одразу.","nav":"constructor","scripts":["logic","draw","gem3d","ring3d","ring-view","constructor"]}-->
+<!--{"title":"Конструктор прикрас: метал, камінь і ціна — Грань","description":"Зберіть каблучку, сережки, підвіску чи браслет: метал, камінь і огранка. 3D-модель та орієнтовна ціна змінюються одразу.","nav":"constructor","scripts":["logic","draw","gem3d","ring3d","jewels3d","ring-view","constructor"]}-->
     <div class="wrap pb-8 pt-12 sm:pt-16">
-      <h1 class="page-title">Конструктор каблучки</h1>
-      <p class="lead">Змінюйте будь-який параметр і розглядайте каблучку з усіх боків. Ціна орієнтовна й демонстраційна.</p>
+      <h1 class="page-title">Конструктор прикрас</h1>
+      <p class="lead">Оберіть, що створюєте, змінюйте будь-який параметр і розглядайте прикрасу з усіх боків. Ціна орієнтовна й демонстраційна.</p>
+      <fieldset class="mt-8">
+        <legend class="label">Що створюємо?</legend>
+        <div class="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <label class="type-card"><input class="sr-only" type="radio" name="type" value="ring" form="builder" checked><span><img src="images/products/ring-zhar-small.webp" alt="" width="64" height="64">Каблучка</span></label>
+          <label class="type-card"><input class="sr-only" type="radio" name="type" value="earrings" form="builder"><span><img src="images/products/earrings-svitlo-small.webp" alt="" width="64" height="64">Сережки</span></label>
+          <label class="type-card"><input class="sr-only" type="radio" name="type" value="pendant" form="builder"><span><img src="images/products/pendant-kalyna-small.webp" alt="" width="64" height="64">Підвіска</span></label>
+          <label class="type-card"><input class="sr-only" type="radio" name="type" value="bracelet" form="builder"><span><img src="images/products/bracelet-nich-small.webp" alt="" width="64" height="64">Браслет</span></label>
+        </div>
+      </fieldset>
     </div>
 
     <section class="wrap grid items-start gap-8 pb-20 lg:grid-cols-[1.05fr_1fr]" aria-labelledby="builder-title">
@@ -9,12 +18,12 @@
 
       <div class="lg:sticky lg:top-24">
         <div class="stage cut p-4">
-          <!-- 3D-модель рахує js/ring3d.js. Без WebGL2 на відеокарті лишається плаский ескіз нижче -->
+          <!-- Сцени збирає js/jewels3d.js, малює js/ring3d.js. Без WebGL2 на відеокарті лишається плаский ескіз нижче -->
           <div id="ring-3d" hidden>
             <div class="ring-stage">
-              <canvas id="ring-canvas" class="ring-canvas" width="800" height="720" tabindex="0" aria-label="Тривимірна модель каблучки. Стрілки обертають її, плюс і мінус наближають."></canvas>
+              <canvas id="ring-canvas" class="ring-canvas" width="800" height="720" tabindex="0" aria-label="Тривимірна модель прикраси. Стрілки обертають її, плюс і мінус наближають."></canvas>
               <button id="ring-spin" class="ring-spin" type="button" aria-pressed="false" aria-label="Зупинити обертання"></button>
-              <p class="pointer-events-none absolute inset-x-0 bottom-0 z-10 text-center text-xs text-ink/65">Крутіть каблучку мишею або пальцем</p>
+              <p class="pointer-events-none absolute inset-x-0 bottom-0 z-10 text-center text-xs text-ink/65">Крутіть модель мишею або пальцем</p>
             </div>
             <div class="mt-2 flex flex-wrap justify-center gap-2" role="group" aria-label="Ракурс">
               <button class="chip ring-view bg-tray text-sm" type="button" data-view="front" aria-pressed="false">Спереду</button>
@@ -33,6 +42,7 @@
             <ellipse id="ring-shadow" cx="200" cy="215" rx="91" ry="87" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2"/>
             <g id="ring-setting"></g>
           </svg>
+          <div id="piece-preview" class="mx-auto w-full max-w-md" role="img" aria-label="Ескіз прикраси" hidden></div>
           <p id="engraving-caption" class="mt-2 text-center text-sm text-ink/70">Напис усередині шинки:</p>
           <p id="engraving-preview" class="mt-1 min-h-9 break-words text-center font-display text-2xl text-accent">без напису</p>
         </div>
@@ -46,30 +56,66 @@
           <summary class="cursor-pointer py-2 font-semibold">З чого складається ціна</summary>
           <dl class="mt-2">
             <div class="spec"><dt>Метал, близько <span id="weight">—</span> г</dt><dd id="cost-metal">—</dd></div>
-            <div class="spec"><dt>Камінь</dt><dd id="cost-stone">—</dd></div>
+            <div class="spec"><dt id="stone-label">Камінь</dt><dd id="cost-stone">—</dd></div>
+            <div class="spec"><dt>Оздоблення</dt><dd id="cost-extras">—</dd></div>
             <div class="spec"><dt>Робота майстра</dt><dd id="cost-work">—</dd></div>
             <div class="spec"><dt>Гравіювання</dt><dd id="cost-engraving">—</dd></div>
           </dl>
-          <p class="mt-3 text-sm text-ink/70">Сума округлюється до десяти гривень. Вага обчислена приблизно за розміром і шириною.</p>
+          <p class="mt-3 text-sm text-ink/70">Сума округлюється до десяти гривень. Вага металу обчислена приблизно за обраними параметрами.</p>
         </details>
       </div>
 
       <!-- [html-validate-disable-next wcag/h32 -- результат оновлюється одразу, кнопка надсилання не потрібна] -->
       <form id="builder" class="space-y-8" method="dialog">
         <noscript><p class="border border-accent p-4">Конструктор працює лише з увімкненим JavaScript.</p></noscript>
+        <fieldset data-for="earrings">
+          <legend class="label">Кріплення сережок</legend>
+          <div class="mt-3 grid gap-2 grid-cols-2 sm:grid-cols-3">
+            <label class="choice"><input class="sr-only" type="radio" name="style" value="stud" checked><span>Пусети</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="style" value="screw"><span>Пусети на гвинті</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="style" value="drop"><span>Гачок</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="style" value="english"><span>Англійський замок</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="style" value="hoop"><span>Конго</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="style" value="thread"><span>Протяжки</span></label>
+          </div>
+          <p class="mt-2 text-sm text-ink/70"><span id="style-hint"></span> <a class="text-link" href="size.html#earrings">Як вибрати</a></p>
+        </fieldset>
+        <fieldset data-for="ring">
+          <legend class="label">Профіль шинки</legend>
+          <div class="mt-3 grid gap-2 grid-cols-2">
+            <label class="choice"><input class="sr-only" type="radio" name="profile" value="dome" checked><span>Напівкругла</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="profile" value="flat"><span>Пласка</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="profile" value="knife"><span>З ребром</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="profile" value="grooved"><span>З канавками</span></label>
+          </div>
+        </fieldset>
         <fieldset>
           <legend class="label">Метал</legend>
-          <div class="mt-3 grid gap-2 sm:grid-cols-2">
-            <label class="choice"><input class="sr-only" type="radio" name="metal" value="yellow585" checked><span>Жовте золото 585</span></label>
-            <label class="choice"><input class="sr-only" type="radio" name="metal" value="white585"><span>Біле золото 585</span></label>
-            <label class="choice"><input class="sr-only" type="radio" name="metal" value="rose585"><span>Рожеве золото 585</span></label>
-            <label class="choice"><input class="sr-only" type="radio" name="metal" value="yellow750"><span>Жовте золото 750</span></label>
-            <label class="choice"><input class="sr-only" type="radio" name="metal" value="silver925"><span>Срібло 925</span></label>
+          <div class="mt-3 grid gap-2 grid-cols-1 min-[400px]:grid-cols-2">
+            <label class="choice"><input class="sr-only" type="radio" name="metal" value="yellow585" checked><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="#DDB65E" stroke="#000" stroke-opacity=".2"/></svg>Жовте золото 585</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="metal" value="white585"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="#D9DFE4" stroke="#000" stroke-opacity=".2"/></svg>Біле золото 585</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="metal" value="rose585"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="#DF9F89" stroke="#000" stroke-opacity=".2"/></svg>Рожеве золото 585</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="metal" value="yellow750"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="#EDBC42" stroke="#000" stroke-opacity=".2"/></svg>Жовте золото 750</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="metal" value="silver925"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="#BFC6CB" stroke="#000" stroke-opacity=".2"/></svg>Срібло 925</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="metal" value="yellow375"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="#D6BD7E" stroke="#000" stroke-opacity=".2"/></svg>Жовте золото 375</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="metal" value="white750"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="#DDE2E6" stroke="#000" stroke-opacity=".2"/></svg>Біле золото 750</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="metal" value="rose750"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="#E29880" stroke="#000" stroke-opacity=".2"/></svg>Рожеве золото 750</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="metal" value="platinum950"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="#CDD2D8" stroke="#000" stroke-opacity=".2"/></svg>Платина 950</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="metal" value="silverGilt"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="#E3BF67" stroke="#000" stroke-opacity=".2"/></svg>Позолочене срібло 925</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="metal" value="silverBlack"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="#585E66" stroke="#000" stroke-opacity=".2"/></svg>Чорнене срібло 925</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="label">Поверхня металу</legend>
+          <div class="mt-3 grid gap-2 grid-cols-1 min-[400px]:grid-cols-3">
+            <label class="choice"><input class="sr-only" type="radio" name="finish" value="polished" checked><span>Полірована</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="finish" value="satin"><span>Матова</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="finish" value="hammered"><span>Кута молотком</span></label>
           </div>
         </fieldset>
         <fieldset>
           <legend class="label">Камінь</legend>
-          <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div class="mt-3 grid gap-2 grid-cols-2 sm:grid-cols-3">
             <label class="choice"><input class="sr-only" type="radio" name="stone" value="none"><span>Без каменя</span></label>
             <label class="choice"><input class="sr-only" type="radio" name="stone" value="zirconia"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#CFE0EC" d="M0-9 9 0 0 9-9 0Z"/></svg>Фіаніт</span></label>
             <label class="choice"><input class="sr-only" type="radio" name="stone" value="amethyst"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#8E5BD0" d="M0-9 9 0 0 9-9 0Z"/></svg>Аметист</span></label>
@@ -77,26 +123,92 @@
             <label class="choice"><input class="sr-only" type="radio" name="stone" value="ruby"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#C3294E" d="M0-9 9 0 0 9-9 0Z"/></svg>Рубін</span></label>
             <label class="choice"><input class="sr-only" type="radio" name="stone" value="emerald"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#149467" d="M0-9 9 0 0 9-9 0Z"/></svg>Смарагд</span></label>
             <label class="choice"><input class="sr-only" type="radio" name="stone" value="diamond"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#BFE0FF" d="M0-9 9 0 0 9-9 0Z"/></svg>Діамант</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="stone" value="citrine"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#E3A021" d="M0-9 9 0 0 9-9 0Z"/></svg>Цитрин</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="stone" value="garnet"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#8E1F35" d="M0-9 9 0 0 9-9 0Z"/></svg>Гранат</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="stone" value="peridot"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#8DB82E" d="M0-9 9 0 0 9-9 0Z"/></svg>Хризоліт</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="stone" value="topaz"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#2E9FD8" d="M0-9 9 0 0 9-9 0Z"/></svg>Топаз</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="stone" value="aquamarine"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#8FD3DA" d="M0-9 9 0 0 9-9 0Z"/></svg>Аквамарин</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="stone" value="morganite"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#EBA7A0" d="M0-9 9 0 0 9-9 0Z"/></svg>Морганіт</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="stone" value="tanzanite"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#5A4FC0" d="M0-9 9 0 0 9-9 0Z"/></svg>Танзаніт</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="stone" value="spinel"><span><svg class="swatch" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#34323E" d="M0-9 9 0 0 9-9 0Z"/></svg>Чорна шпінель</span></label>
           </div>
         </fieldset>
         <fieldset id="shape-field">
           <legend class="label">Огранка</legend>
-          <div class="mt-3 grid gap-2 sm:grid-cols-3">
+          <div class="mt-3 grid gap-2 grid-cols-2 sm:grid-cols-4">
             <label class="choice"><input class="sr-only" type="radio" name="shape" value="round" checked><span>Кругла</span></label>
             <label class="choice"><input class="sr-only" type="radio" name="shape" value="oval"><span>Овальна</span></label>
             <label class="choice"><input class="sr-only" type="radio" name="shape" value="emerald"><span>Смарагдова</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="shape" value="cushion"><span>Кушон</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="shape" value="princess"><span>Принцеса</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="shape" value="pear"><span>Крапля</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="shape" value="marquise"><span>Маркіз</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="shape" value="asscher"><span>Ашер</span></label>
           </div>
         </fieldset>
-        <div>
-          <p><label class="label inline" for="width">Ширина шинки:</label> <output id="width-out" class="font-semibold" for="width">3 мм</output></p>
+        <fieldset data-when="stone">
+          <legend class="label">Оправа каменя</legend>
+          <div class="mt-3 grid gap-2 grid-cols-2">
+            <label class="choice"><input class="sr-only" type="radio" name="mount" value="prong4" checked><span>4 крапани</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="mount" value="prong6"><span>6 крапанів</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="mount" value="bezel"><span>Глуха</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="mount" value="halo"><span>Ореол із камінців</span></label>
+          </div>
+        </fieldset>
+        <fieldset data-for="pendant" data-when="plain">
+          <legend class="label">Форма медальйона</legend>
+          <div class="mt-3 grid gap-2 grid-cols-2 sm:grid-cols-4">
+            <label class="choice"><input class="sr-only" type="radio" name="medal" value="circle" checked><span>Коло</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="medal" value="oval"><span>Овал</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="medal" value="tag"><span>Жетон</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="medal" value="heart"><span>Серце</span></label>
+          </div>
+        </fieldset>
+        <fieldset data-for="pendant bracelet">
+          <legend class="label">Плетіння ланцюжка</legend>
+          <div class="mt-3 grid gap-2 grid-cols-2 sm:grid-cols-3">
+            <label class="choice"><input class="sr-only" type="radio" name="link" value="anchor" checked><span>Якірне</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="link" value="curb"><span>Панцирне</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="link" value="figaro"><span>Фігаро</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="link" value="rolo"><span>Ролло</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="link" value="bead"><span>Кулькове</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="link" value="rope"><span>Мотузка</span></label>
+          </div>
+        </fieldset>
+        <fieldset data-for="pendant">
+          <legend class="label">Довжина ланцюжка</legend>
+          <div class="mt-3 grid gap-2 grid-cols-3 sm:grid-cols-5">
+            <label class="choice"><input class="sr-only" type="radio" name="chain" value="40"><span>40 см</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="chain" value="45" checked><span>45 см</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="chain" value="50"><span>50 см</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="chain" value="55"><span>55 см</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="chain" value="60"><span>60 см</span></label>
+          </div>
+          <p class="mt-2 text-sm text-ink/70"><span id="chain-hint"></span> <a class="text-link" href="size.html#chains">Як вибрати</a></p>
+        </fieldset>
+        <fieldset data-for="bracelet">
+          <legend class="label">Застібка</legend>
+          <div class="mt-3 grid gap-2 grid-cols-1 min-[400px]:grid-cols-3">
+            <label class="choice"><input class="sr-only" type="radio" name="clasp" value="lobster" checked><span>Карабін</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="clasp" value="spring"><span>Пружинне кільце</span></label>
+            <label class="choice"><input class="sr-only" type="radio" name="clasp" value="toggle"><span>Тогл</span></label>
+          </div>
+        </fieldset>
+        <div data-for="ring bracelet">
+          <p><label class="label inline" for="width"><span id="width-label">Ширина шинки</span>:</label> <output id="width-out" class="font-semibold" for="width">3 мм</output></p>
           <input class="range" id="width" name="width" type="range" min="2" max="6" step="0.5" value="3">
         </div>
-        <div>
+        <div data-for="bracelet">
+          <p><label class="label inline" for="wrist">Довжина браслета:</label> <output id="length-out" class="font-semibold" for="wrist">18 см</output></p>
+          <input class="range" id="wrist" name="wrist" type="range" min="15" max="22" step="0.5" value="18">
+          <p class="mt-1 text-sm text-ink/70">Це довжина самого браслета: обхват зап’ястка плюс запас. <a class="text-link" href="size.html#bracelets">Як виміряти</a></p>
+        </div>
+        <div data-for="ring">
           <p><label class="label inline" for="size">Розмір:</label> <output id="size-out" class="font-semibold" for="size">17</output></p>
           <input class="range" id="size" name="size" type="range" min="14" max="23" step="0.5" value="17">
-          <p class="mt-1 text-sm text-ink/70">Не знаєте свого? <a class="text-link" href="size.html">Визначте розмір на екрані</a>.</p>
+          <p class="mt-1 text-sm text-ink/70">Не знаєте свого? <a class="text-link" href="size.html#rings">Визначте розмір на екрані</a>.</p>
         </div>
-        <div>
+        <div data-for="ring pendant bracelet">
           <label class="label" for="engraving">Гравіювання (необов’язково)</label>
           <input class="field" id="engraving" name="engraving" type="text" maxlength="20" autocomplete="off" aria-describedby="engraving-hint" placeholder="Наприклад: Разом з 2026">
           <p id="engraving-hint" class="mt-1 text-sm text-ink/70">До 20 знаків: літери, цифри, пробіл, крапка, кома, апостроф, дефіс, &amp;, + та ♥.</p>

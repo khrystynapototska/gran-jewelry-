@@ -1,6 +1,17 @@
-<!--{"title":"Як визначити розмір каблучки вдома — Грань","description":"Три способи визначити розмір каблучки вдома: на екрані, лінійкою або смужкою паперу. Поради проти помилок і таблиця розмірів.","nav":"size","scripts":["logic","size"]}-->
+<!--{"title":"Як обрати розмір каблучки, браслета й ланцюжка — Грань","description":"Як обрати прикрасу: розмір каблучки, довжину браслета й ланцюжка, кріплення та діаметр сережок. Таблиці, схеми й калькулятори.","nav":"size","scripts":["logic","size"]}-->
     <div class="wrap pb-8 pt-12 sm:pt-16">
-      <h1 class="page-title">Визначення розміру каблучки</h1>
+      <h1 class="page-title">Як обрати розмір</h1>
+      <p class="lead">Гайд до всіх прикрас із каталогу. Оберіть, що шукаєте.</p>
+      <nav class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Види прикрас">
+        <a class="type-card" href="#rings"><span><img src="images/products/ring-zhar-small.webp" alt="" width="64" height="64">Каблучки</span></a>
+        <a class="type-card" href="#bracelets"><span><img src="images/products/bracelet-nich-small.webp" alt="" width="64" height="64">Браслети</span></a>
+        <a class="type-card" href="#chains"><span><img src="images/products/pendant-kalyna-small.webp" alt="" width="64" height="64">Підвіски</span></a>
+        <a class="type-card" href="#earrings"><span><img src="images/products/earrings-svitlo-small.webp" alt="" width="64" height="64">Сережки</span></a>
+      </nav>
+    </div>
+
+    <div id="rings" class="wrap scroll-mt-24 pb-8">
+      <h2 class="title">Каблучка: розмір</h2>
       <p class="lead">В Україні розмір каблучки — це її внутрішній діаметр у міліметрах: у каблучки 17-го розміру отвір завширшки 17 мм. Оберіть спосіб за тим, що маєте під рукою. Результат орієнтовний, тому перед замовленням розмір варто перевірити кільцеміром у майстра.</p>
       <nav class="mt-8 grid gap-4 md:grid-cols-3" aria-label="Способи визначення розміру">
         <a class="plate block" href="#on-screen"><span class="block font-display text-2xl">Каблучка й картка</span><span class="mt-1 block text-ink/75">Накладіть каблучку на коло прямо на екрані.</span></a>
@@ -148,6 +159,137 @@
               <tr><th scope="row">22</th><td>69,1</td><td>13</td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="bracelets" class="section scroll-mt-20 bg-deep" aria-labelledby="bracelets-title">
+      <div class="wrap grid items-start gap-10 lg:grid-cols-2">
+        <div>
+          <h2 id="bracelets-title" class="title">Браслет: довжина</h2>
+          <p class="lead">Довжина браслета — це обхват зап’ястка плюс запас, щоб прикраса не тиснула.</p>
+          <ol class="steps">
+            <li>Обгорніть зап’ясток м’якою сантиметровою стрічкою біля кісточки, з боку ліктя.</li>
+            <li>Стрічка має прилягати, але вільно прокручуватися. Без стрічки візьміть смужку паперу й виміряйте її лінійкою.</li>
+            <li>Додайте запас за тим, як хочете носити браслет. Якщо вийшло між двома довжинами, беріть більшу.</li>
+          </ol>
+          <ul class="mt-6 list-disc space-y-3 pl-5 leading-relaxed text-ink/80 marker:text-accent">
+            <li>Широкий або об’ємний браслет сидить щільніше, тому запас йому беріть трохи більший.</li>
+            <li>Пласке плетіння, як-от панцирне, лягає ближче до шкіри, ніж об’ємна «мотузка».</li>
+            <li>Якщо є браслет, який добре сидить, розкладіть його рівно й виміряйте всю довжину разом із застібкою.</li>
+          </ul>
+        </div>
+        <div class="plate lg:mt-4">
+          <label class="plate-label" for="wrist-size">Обхват зап’ястка в сантиметрах</label>
+          <input class="field max-w-xs" id="wrist-size" type="number" inputmode="decimal" min="12" max="21" step="0.1" aria-describedby="wrist-result">
+          <fieldset class="mt-5">
+            <legend class="plate-label">Посадка</legend>
+            <div class="mt-2 grid gap-2">
+              <label class="choice"><input class="sr-only" type="radio" name="fit" value="snug"><span>Щільно, майже не рухається: + 1 см</span></label>
+              <label class="choice"><input class="sr-only" type="radio" name="fit" value="comfort" checked><span>Зручно, трохи ковзає: + 2 см</span></label>
+              <label class="choice"><input class="sr-only" type="radio" name="fit" value="loose"><span>Вільно, спускається на кисть: + 3 см</span></label>
+            </div>
+          </fieldset>
+          <p id="wrist-result" class="mt-4 min-h-12 text-lg" role="status">Введіть обхват від 12 до 21 см.</p>
+          <a id="wrist-to-builder" class="btn btn-accent mt-2" href="constructor.html?type=bracelet">Зібрати браслет</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="chains" class="section scroll-mt-20" aria-labelledby="chains-title">
+      <div class="wrap grid items-start gap-10 lg:grid-cols-2">
+        <div>
+          <h2 id="chains-title" class="title">Ланцюжок і підвіска</h2>
+          <p class="lead">Довжина вирішує, де опиниться підвіска. На схемі й у таблиці — приблизні місця: вони залежать від статури та обхвату шиї.</p>
+        <div class="mt-6 overflow-x-auto rounded-3xl border border-ink/10 bg-tray px-4 py-2">
+          <table class="table size-table">
+            <caption class="sr-only">Де сідає ланцюжок залежно від довжини</caption>
+            <thead><tr><th scope="col">Довжина</th><th scope="col">Де зазвичай сідає</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">40 см</th><td>Біля основи шиї</td></tr>
+              <tr><th scope="row">45 см</th><td>На ключицях</td></tr>
+              <tr><th scope="row">50 см</th><td>Нижче ключиць</td></tr>
+              <tr><th scope="row">55 см</th><td>Верх грудей</td></tr>
+              <tr><th scope="row">60 см</th><td>Посеред грудей</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <ul class="mt-6 list-disc space-y-3 pl-5 leading-relaxed text-ink/80 marker:text-accent">
+            <li>Перевірте довжину вдома: прикладіть шнурок перед дзеркалом, зв’яжіть на потрібному рівні й виміряйте.</li>
+            <li>Подивіться, як він лежить, коли ви сидите й нахиляєтесь, і чи не ховається під коміром.</li>
+            <li>Якщо вагаєтеся між двома довжинами, попросіть подовжувач на 2–3 см.</li>
+            <li>Для важкої підвіски чи медальйона обирайте міцніше плетіння: якірне або панцирне.</li>
+          </ul>
+          <a class="btn btn-accent mt-6" href="constructor.html?type=pendant">Зібрати підвіску</a>
+        </div>
+        <svg class="mx-auto w-full max-w-md text-ink" viewBox="0 0 360 330" role="img" aria-labelledby="chain-picture">
+          <title id="chain-picture">Де сідають ланцюжки: 40 см біля основи шиї, 45 на ключицях, 50 нижче ключиць, 55 і 60 на грудях</title>
+          <path d="M140 12v62c0 30-14 44-46 54-40 13-66 30-70 92M220 12v62c0 30 14 44 46 54 40 13 66 30 70 92" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+          <path d="M122 172c18 12 36 14 50 10M238 172c-18 12-36 14-50 10" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+          <path class="stroke-accent" d="M141 96C142 131 158 146 180 146s38 -15 39 -50" fill="none" stroke-width="2.5"/>
+          <circle class="fill-accent" cx="180" cy="146" r="3.5"/>
+          <path d="M186 146H236" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <text x="241" y="151" font-size="15" fill="currentColor">40 см</text>
+          <path class="stroke-accent" d="M141 96C142 157 158 183 180 183s38 -26 39 -87" fill="none" stroke-width="2.5"/>
+          <circle class="fill-accent" cx="180" cy="183" r="3.5"/>
+          <path d="M186 183H236" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <text x="241" y="188" font-size="15" fill="currentColor">45 см</text>
+          <path class="stroke-accent" d="M141 96C142 183 158 220 180 220s38 -37 39 -124" fill="none" stroke-width="2.5"/>
+          <circle class="fill-accent" cx="180" cy="220" r="3.5"/>
+          <path d="M186 220H236" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <text x="241" y="225" font-size="15" fill="currentColor">50 см</text>
+          <path class="stroke-accent" d="M141 96C142 209 158 257 180 257s38 -48 39 -161" fill="none" stroke-width="2.5"/>
+          <circle class="fill-accent" cx="180" cy="257" r="3.5"/>
+          <path d="M186 257H236" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <text x="241" y="262" font-size="15" fill="currentColor">55 см</text>
+          <path class="stroke-accent" d="M141 96C142 235 158 294 180 294s38 -59 39 -198" fill="none" stroke-width="2.5"/>
+          <circle class="fill-accent" cx="180" cy="294" r="3.5"/>
+          <path d="M186 294H236" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <text x="241" y="299" font-size="15" fill="currentColor">60 см</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="earrings" class="section scroll-mt-20 bg-deep" aria-labelledby="earrings-title">
+      <div class="wrap">
+        <h2 id="earrings-title" class="title">Сережки: кріплення й розмір</h2>
+        <p class="lead">Розміру, як у каблучки, сережки не мають. Обирають кріплення, а потім діаметр каменя чи кільця.</p>
+        <ul class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <li class="plate"><h3 class="font-display text-2xl">Пусети</h3><p class="mt-2 text-ink/80">Камінь прямо на мочці, ззаду штифт із застібкою-«метеликом». Це найпоширеніша застібка, але з часом вона може ослабнути: перевіряйте, чи тримається щільно.</p><p class="mt-3 text-sm font-semibold text-accent">Щодня, на роботу й у дорогу</p></li>
+          <li class="plate"><h3 class="font-display text-2xl">Пусети на гвинті</h3><p class="mt-2 text-ink/80">Гайка накручується на різьбу штифта. Серед застібок пусетів її вважають найнадійнішою, зате надягати довше.</p><p class="mt-3 text-sm font-semibold text-accent">Для дорогих каменів</p></li>
+          <li class="plate"><h3 class="font-display text-2xl">Гачок</h3><p class="mt-2 text-ink/80">Відкрита дужка, яка просто проходить крізь прокол. Надягається найшвидше, проте замка не має: силіконовий стопер допоможе не загубити сережку.</p><p class="mt-3 text-sm font-semibold text-accent">Легкі висячі сережки</p></li>
+          <li class="plate"><h3 class="font-display text-2xl">Англійський замок</h3><p class="mt-2 text-ink/80">Дужка закривається важелем і замикається. Для висячих сережок такий замок надійніший за гачок, а окремої деталі, яку можна загубити, немає.</p><p class="mt-3 text-sm font-semibold text-accent">Важчі сережки та активний день</p></li>
+          <li class="plate"><h3 class="font-display text-2xl">Конго</h3><p class="mt-2 text-ink/80">Кільце, яке замикається клацанням. Невеликі кільця майже прилягають до мочки.</p><p class="mt-3 text-sm font-semibold text-accent">Універсальна форма</p></li>
+          <li class="plate"><h3 class="font-display text-2xl">Протяжки</h3><p class="mt-2 text-ink/80">Тонкий ланцюжок протягується крізь прокол і звисає з обох боків. Довжину спереду можна трохи змінювати.</p><p class="mt-3 text-sm font-semibold text-accent">Легкі вечірні образи</p></li>
+        </ul>
+        <div class="mt-12 grid items-start gap-10 lg:grid-cols-2">
+          <div>
+            <h3 class="text-3xl">Діаметр кільця</h3>
+            <p class="mt-2 text-ink/80">Орієнтуйтеся на внутрішній діаметр і уточнюйте, який саме вказано: зовнішній буде більшим.</p>
+        <div class="mt-6 overflow-x-auto rounded-3xl border border-ink/10 bg-tray px-4 py-2">
+          <table class="table size-table">
+            <caption class="sr-only">Орієнтовні діаметри сережок-кілець</caption>
+            <thead><tr><th scope="col">Діаметр</th><th scope="col">Як виглядає</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">8–12 мм</th><td>Майже обіймають мочку</td></tr>
+              <tr><th scope="row">12–20 мм</th><td>Маленькі кільця на щодень</td></tr>
+              <tr><th scope="row">25–30 мм</th><td>Помітні, але стримані</td></tr>
+              <tr><th scope="row">від 40 мм</th><td>Акцент образу</td></tr>
+            </tbody>
+          </table>
+        </div>
+          </div>
+          <div>
+            <h3 class="text-3xl">Щоб не помилитися</h3>
+          <ul class="mt-6 list-disc space-y-3 pl-5 leading-relaxed text-ink/80 marker:text-accent">
+            <li>Камінь у пусетах для щоденного носіння часто беруть приблизно 5–7 мм у діаметрі.</li>
+            <li>Щоб кільце облягало мочку, виміряйте відстань від проколу до її нижнього краю: це орієнтир для внутрішнього діаметра.</li>
+            <li>Маючи вдалу пару, виміряйте лінійкою камінь або кільце в найширшому місці.</li>
+            <li>Тонке й товсте кільця одного діаметра виглядають по-різному.</li>
+            <li>Якщо вуха чутливі, перед замовленням обговоріть сплав із майстром.</li>
+          </ul>
+            <a class="btn btn-accent mt-6" href="constructor.html?type=earrings&amp;style=stud">Зібрати сережки</a>
+          </div>
         </div>
       </div>
     </section>

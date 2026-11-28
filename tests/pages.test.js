@@ -61,7 +61,7 @@ for (const page of PAGES) {
   // Елемент форми з id="reset" чи name="submit" підміняє однойменний метод форми
   test(`${page}: елементи форм не перекривають методи reset і submit`, () => {
     for (const [form] of read(page).matchAll(/<form\b[\s\S]*?<\/form>/g)) {
-      assert.doesNotMatch(form, /\s(?:id|name)="(?:reset|submit|elements|action|method)"/);
+      assert.doesNotMatch(form, /\s(?:id|name)="(?:reset|submit|elements|action|method|length)"/);
     }
   });
 
@@ -179,4 +179,13 @@ test('таблиця розмірів на сторінці збігається
     assert.equal(number(circle), info.circumference, size);
     assert.equal(number(us), info.us, size);
   }
+});
+
+test('кнопки конструктора збігаються з таблицями в logic.js', () => {
+  const L = require('../src/js/logic.js');
+  const html = read('constructor.html');
+  const values = (name) => [...html.matchAll(new RegExp(`name="${name}" value="([a-z0-9A-Z]+)"`, 'g'))].map((match) => match[1]);
+  const tables = { type: L.DESIGNS, metal: L.METALS, stone: L.STONES, shape: L.SHAPES, ...L.OPTIONS };
+  for (const [name, table] of Object.entries(tables)) assert.deepEqual(values(name), Object.keys(table), name);
+  assert.deepEqual(values('chain'), L.CHAINS.map(String));
 });
